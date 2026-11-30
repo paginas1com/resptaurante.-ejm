@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191a17">
+  <meta name="description" content="Tizón: cocina colombiana de origen, fuego y tradición. Explora nuestra carta, arma tu pedido y envíalo por WhatsApp.">
+  <meta property="og:title" content="Tizón — Cocina Colombiana">
+  <meta property="og:description" content="El auténtico sabor de Colombia, cocinado al fuego y hecho para compartir.">
+  <meta property="og:type" content="website">
+  <title>Tizón — Cocina Colombiana | Tradición al fuego</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com" defer></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20211d; --charcoal: #191a17; --cream: #f5f0e7; --paper: #fcfaf6;
+      --terracotta: #a94830; --fire: #e8793c; --olive: #65704a; --muted: #77766f;
+      --line: #e5dfd4; --serif: "Playfair Display", Georgia, serif; --sans: "DM Sans", Arial, sans-serif;
+      --shadow: 0 18px 50px #24201716; --header-h: 76px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 18px); }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.6 var(--sans); }
+    body.locked { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--fire); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+    .section { padding: 104px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:36px; }
+    .eyebrow { color:var(--terracotta); font-weight:700; font-size:.75rem; letter-spacing:.18em; text-transform:uppercase; }
+    h1,h2,h3,h4,p { margin-top:0; }
+    h1,h2,h3,.brand,.price { font-family:var(--serif); }
+    h2 { font-size:clamp(2rem,4vw,3.3rem); line-height:1.13; font-weight:600; letter-spacing:-.025em; margin:8px 0 12px; }
+    .lede { max-width:600px; color:var(--muted); margin:0; }
+    .btn { display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:10px; padding:12px 21px; border:1px solid transparent; border-radius:3px; background:var(--terracotta); color:white; text-decoration:none; font-weight:700; cursor:pointer; transition:transform .2s,background .2s,box-shadow .2s; }
+    .btn:hover { transform:translateY(-2px); background:#873b29; box-shadow:0 10px 24px #a9483033; }
+    .btn.secondary { background:transparent; color:var(--ink); border-color:#ffffff8c; }
+    .btn.secondary:hover { color:white; background:#ffffff18; }
+    .btn.dark { background:var(--charcoal); }
+    .btn.olive { background:var(--olive); }
+    .icon-btn { display:inline-grid; place-items:center; border:0; background:transparent; cursor:pointer; }
+    .icon-btn svg,.btn svg,.nav a svg { width:19px; height:19px; stroke-width:1.8; }
+    .skip { position:absolute; left:-9999px; top:auto; }
+    .skip:focus { left:12px; top:12px; z-index:200; padding:10px; background:white; }
+    /* Fixed glass navigation */
+    .header { position:fixed; z-index:30; inset:0 0 auto; height:var(--header-h); color:white; background:#191a17dc; border-bottom:1px solid #ffffff20; backdrop-filter:blur(16px); }
+    .nav { height:100%; display:flex; align-items:center; justify-content:space-between; gap:25px; }
+    .brand { display:flex; align-items:center; gap:10px; color:white; text-decoration:none; font-size:1.65rem; font-weight:700; letter-spacing:-.04em; white-space:nowrap; }
+    .brand-mark { display:grid; place-items:center; width:34px; height:34px; color:var(--fire); border:1px solid #e8793c99; border-radius:50%; }
+    .brand-mark svg { width:19px; }
+    .nav-links { display:flex; align-items:center; gap:clamp(13px,2vw,28px); }
+    .nav-links a { position:relative; text-decoration:none; color:#e7e2d9; font-size:.88rem; transition:color .2s; }
+    .nav-links a:hover,.nav-links a.active { color:#f3a56e; }
+    .nav-links a.active:after { content:""; position:absolute; height:2px; left:0; right:0; bottom:-9px; background:var(--fire); }
+    .nav-actions { display:flex; align-items:center; gap:11px; }
+    .order-nav { min-height:42px; padding:9px 15px; font-size:.85rem; }
+    .cart-trigger { position:relative; display:flex; align-items:center; gap:7px; color:white; border:1px solid #ffffff47; background:#ffffff0b; padding:9px 12px; cursor:pointer; }
+    .cart-count { display:grid; place-items:center; min-width:20px; height:20px; padding:0 5px; background:var(--fire); border-radius:50px; color:#201b16; font-size:.72rem; font-weight:700; }
+    .menu-trigger { display:none; color:white; border:1px solid #ffffff45; padding:9px; background:transparent; }
+    /* Hero */
+    .hero { position:relative; min-height:min(850px,100svh); padding:calc(var(--header-h) + 80px) 0 58px; display:flex; align-items:center; overflow:hidden; color:white; background:#26231e; }
+    .hero:before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#171714ed 0%,#1b1913bc 47%,#19181355 100%),linear-gradient(0deg,#191a17a3,transparent 45%),url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2200&q=85") center 48%/cover; transform:scale(1.025); animation:hero-drift 24s ease-in-out infinite alternate; }
+    @keyframes hero-drift { to { transform:scale(1.08) translateX(-.5%); } }
+    .hero-content { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(270px,.55fr); gap:8vw; align-items:end; }
+    .hero-copy { max-width:720px; }
+    .open-state { display:inline-flex; gap:9px; align-items:center; padding:7px 12px; margin-bottom:24px; color:#f7f0e3; border:1px solid #ffffff43; background:#1b1b16a3; font-size:.8rem; }
+    .open-dot { width:8px; height:8px; border-radius:50%; background:#d56d4a; }
+    .open-state.is-open .open-dot { background:#9db477; box-shadow:0 0 0 4px #9db47724; }
+    .hero h1 { max-width:780px; margin:0; font-size:clamp(3.2rem,8vw,7.2rem); line-height:.99; font-weight:500; letter-spacing:-.055em; }
+    .hero h1 em { color:#f09a61; font-style:normal; }
+    .hero-copy>p { max-width:510px; margin:24px 0 28px; color:#e7e0d4; font-size:1.05rem; }
+    .hero-buttons { display:flex; flex-wrap:wrap; gap:12px; }
+    .hero-note { justify-self:end; width:min(300px,100%); padding:20px; border:1px solid #ffffff40; background:#211f1bc2; backdrop-filter:blur(8px); }
+    .hero-note strong { display:block; font-family:var(--serif); font-size:1.3rem; font-weight:500; }
+    .hero-note p { margin:4px 0 16px; color:#ddd6ca; font-size:.85rem; }
+    .hero-note p:last-child { margin:0; }
+    .hero-note hr { border:0; border-top:1px solid #ffffff2a; margin:15px 0; }
+    .hero-note .accent { color:#f2a271; }
+    .hero-kicker { color:#e8c2a8; font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.18em; margin-bottom:14px; }
+    /* Trust strip and content */
+    .trust { background:var(--cream); border-bottom:1px solid var(--line); }
+    .trust-inner { min-height:82px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .trust-item { display:flex; align-items:center; gap:12px; color:#55554d; font-size:.88rem; }
+    .trust-item svg { width:21px; color:var(--terracotta); }
+    .trust-item strong { display:block; color:var(--ink); font-size:.9rem; }
+    .how-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .how-card { padding:25px; border:1px solid var(--line); background:white; }
+    .how-card .step { color:var(--terracotta); font-family:var(--serif); font-size:1.7rem; }
+    .how-card h3 { margin:12px 0 6px; font-size:1.3rem; }
+    .how-card p { margin:0; color:var(--muted); font-size:.92rem; }
+    /* Menu filters and menu cards */
+    .menu-section { background:var(--cream); }
+    .filter-panel { position:sticky; top:var(--header-h); z-index:12; padding:14px 0; margin-bottom:24px; background:#f5f0e7ed; backdrop-filter:blur(12px); border-block:1px solid var(--line); }
+    .filter-row { display:grid; grid-template-columns:1fr minmax(190px,260px) 155px 155px; gap:10px; align-items:center; }
+    .search-wrap { position:relative; }
+    .search-wrap svg { position:absolute; left:13px; top:50%; transform:translateY(-50%); width:18px; color:var(--muted); }
+    .field,.select { width:100%; min-height:45px; padding:10px 13px; color:var(--ink); border:1px solid #d5cec2; border-radius:2px; background:white; }
+    .search-wrap .field { padding-left:40px; }
+    .chips { display:flex; gap:8px; overflow-x:auto; padding:14px 0 3px; scrollbar-width:thin; }
+    .chip { flex:none; padding:8px 14px; border:1px solid #d6cec2; border-radius:99px; background:transparent; color:#55554d; font-size:.83rem; cursor:pointer; transition:.2s; }
+    .chip[aria-pressed=true],.chip:hover { background:var(--charcoal); border-color:var(--charcoal); color:white; }
+    .results-line { display:flex; justify-content:space-between; align-items:center; margin:14px 0; color:var(--muted); font-size:.84rem; }
+    .product-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+    .product { position:relative; overflow:hidden; background:white; border:1px solid #e9e3d9; box-shadow:0 7px 22px #322b2010; transition:transform .25s,box-shadow .25s; }
+    .product:hover { box-shadow:var(--shadow); }
+    .product-photo { position:relative; overflow:hidden; aspect-ratio:1.42; background:#ddd5c8; cursor:pointer; }
+    .product-photo img { width:100%; height:100%; object-fit:cover; transition:transform .6s; }
+    .product:hover .product-photo img { transform:scale(1.05); }
+    .badge { position:absolute; left:12px; top:12px; padding:5px 9px; color:white; background:var(--terracotta); font-size:.68rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+    .badge.new { background:var(--olive); }
+    .region-tag { position:absolute; right:10px; bottom:10px; padding:4px 9px; background:#fcfaf6e8; color:#494940; font-size:.7rem; }
+    .product-info { padding:15px 15px 14px; }
+    .product-info h3 { margin:0 0 5px; font-size:1.16rem; line-height:1.24; font-weight:600; }
+    .product-info p { min-height:43px; margin:0; color:var(--muted); font-size:.81rem; line-height:1.5; }
+    .product-bottom { display:flex; justify-content:space-between; align-items:center; gap:7px; margin-top:14px; }
+    .price { color:var(--terracotta); font-size:1.2rem; white-space:nowrap; }
+    .small-add { display:inline-flex; align-items:center; gap:5px; min-height:37px; padding:7px 10px; border:0; background:var(--charcoal); color:white; cursor:pointer; font-size:.77rem; font-weight:700; }
+    .small-add:hover { background:var(--terracotta); }
+    .small-add svg { width:16px; }
+    .qty-control { display:inline-flex; align-items:center; gap:8px; padding:3px; background:var(--cream); }
+    .qty-control button { width:27px; height:27px; border:0; background:var(--charcoal); color:white; cursor:pointer; }
+    .qty-control span { min-width:17px; text-align:center; font-weight:700; font-size:.85rem; }
+    .empty-results { grid-column:1/-1; padding:55px 20px; text-align:center; color:var(--muted); }
+    /* Feature and promos */
+    .featured { background:var(--charcoal); color:white; }
+    .featured .lede { color:#c7c2b9; }
+    .feature-tools { display:flex; gap:8px; }
+    .circle-btn { display:grid; place-items:center; width:42px; height:42px; border:1px solid #ffffff45; color:white; background:transparent; cursor:pointer; }
+    .circle-btn:hover { background:var(--terracotta); }
+    .feature-track { display:grid; grid-auto-columns:minmax(260px,1fr); grid-auto-flow:column; gap:18px; overflow:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+    .feature-track::-webkit-scrollbar { display:none; }
+    .feature-card { position:relative; min-height:340px; overflow:hidden; scroll-snap-align:start; background:#37352e; }
+    .feature-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .feature-card:hover img { transform:scale(1.05); }
+    .feature-card:after { content:""; position:absolute; inset:30% 0 0; background:linear-gradient(transparent,#171713ed); }
+    .feature-copy { position:absolute; z-index:1; inset:auto 20px 19px; }
+    .feature-copy h3 { margin:0 0 5px; font-size:1.45rem; }
+    .feature-copy p { margin:0 0 14px; color:#e4ddd2; font-size:.83rem; }
+    .feature-copy .price { color:#ffc28e; }
+    .feature-copy .small-add { float:right; }
+    .promos { background:#eee7db; }
+    .promo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .promo { position:relative; display:flex; min-height:285px; flex-direction:column; justify-content:end; overflow:hidden; padding:23px; color:white; background:#34342e; }
+    .promo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .promo:hover img { transform:scale(1.05); }
+    .promo:after { content:""; position:absolute; inset:20% 0 0; background:linear-gradient(transparent,#171713e8); }
+    .promo>*:not(img) { position:relative; z-index:1; }
+    .promo .eyebrow { color:#ffc18c; }
+    .promo h3 { margin:5px 0; font-size:1.5rem; }
+    .promo p { margin:0 0 14px; color:#eee7dc; font-size:.86rem; }
+    .promo-price { display:flex; align-items:center; gap:10px; }
+    .promo-price strong { color:#ffc18c; font-size:1.2rem; }
+    .promo-price del { color:#ddd4c6; font-size:.9rem; }
+    /* Story and gallery */
+    .story { background:var(--paper); }
+    .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:7%; align-items:center; }
+    .story-photo { position:relative; min-height:535px; }
+    .story-photo img { position:absolute; object-fit:cover; }
+    .story-photo .main-photo { width:82%; height:88%; left:0; top:0; }
+    .story-photo .inset-photo { width:48%; height:43%; right:0; bottom:0; border:10px solid var(--paper); }
+    .story-copy p { color:var(--muted); }
+    .origin-list { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0; margin:22px 0 0; list-style:none; }
+    .origin-list li { padding-top:10px; border-top:1px solid var(--line); font-size:.83rem; }
+    .origin-list strong { display:block; color:var(--ink); }
+    .gallery { padding-top:25px; }
+    .gallery-grid { display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; grid-template-rows:180px 180px; gap:10px; }
+    .gallery-item { position:relative; padding:0; overflow:hidden; border:0; background:#ddd; cursor:zoom-in; }
+    .gallery-item:first-child { grid-row:span 2; }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .gallery-item:hover img { transform:scale(1.06); }
+    /* Reviews and contact */
+    .reviews { color:white; background:var(--olive); }
+    .reviews .eyebrow { color:#e6c39b; }
+    .reviews .lede { color:#e5e6db; }
+    .review-panel { position:relative; min-height:190px; max-width:790px; padding:30px 52px; margin:0 auto; text-align:center; }
+    .stars { color:#f2bd78; letter-spacing:.16em; }
+    .review-quote { margin:12px 0; font:clamp(1.35rem,3vw,2rem)/1.4 var(--serif); }
+    .review-author { color:#e1e2d7; font-size:.84rem; }
+    .review-controls { display:flex; justify-content:center; gap:9px; margin-top:15px; }
+    .review-controls button { width:8px; height:8px; padding:0; border:0; border-radius:50%; background:#ffffff70; cursor:pointer; }
+    .review-controls button[aria-current=true] { width:23px; border-radius:9px; background:white; }
+    .demo-note { margin:18px 0 0; text-align:center; color:#e5e6db; font-size:.78rem; }
+    .visit { background:var(--cream); }
+    .visit-grid { display:grid; grid-template-columns:1fr .8fr; gap:8%; align-items:start; }
+    .form-grid { display:grid; gap:15px; }
+    .form-grid label { display:grid; gap:6px; font-size:.83rem; font-weight:700; }
+    .form-grid textarea { min-height:92px; resize:vertical; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    .hours { padding:0; margin:22px 0; list-style:none; }
+    .hours li { display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid #d9d2c7; font-size:.87rem; }
+    .hours strong { text-align:right; }
+    .contact-links { display:grid; gap:11px; margin-top:20px; }
+    .contact-links a { display:flex; align-items:center; gap:10px; text-decoration:none; font-size:.9rem; }
+    .contact-links svg { width:18px; color:var(--terracotta); }
+    .faq { border-top:1px solid var(--line); }
+    .faq details { border-bottom:1px solid var(--line); }
+    .faq summary { padding:17px 0; cursor:pointer; font-weight:700; list-style:none; }
+    .faq summary:after { content:"+"; float:right; color:var(--terracotta); font-size:1.2rem; }
+    .faq details[open] summary:after { content:"−"; }
+    .faq details p { margin:0 0 18px; color:var(--muted); font-size:.9rem; }
+    footer { padding:45px 0 28px; color:#d5d0c6; background:var(--charcoal); }
+    .footer-grid { display:flex; align-items:start; justify-content:space-between; gap:25px; }
+    footer .brand { margin-bottom:10px; }
+    footer p { margin:4px 0; font-size:.84rem; color:#bab7af; }
+    footer a { color:#f0a16c; text-decoration:none; }
+    .nexbyte { margin-top:30px; padding-top:17px; border-top:1px solid #ffffff22; color:#aaa79f; font-size:.76rem; }
+    /* Slide cart, modals and mobile actions */
+    .scrim { position:fixed; z-index:39; inset:0; background:#12130fc2; opacity:0; pointer-events:none; transition:opacity .25s; }
+    .scrim.show { opacity:1; pointer-events:auto; }
+    .cart-panel { position:fixed; z-index:40; inset:0 0 0 auto; display:flex; flex-direction:column; width:min(470px,100%); background:var(--paper); transform:translateX(105%); transition:transform .3s ease; box-shadow:-16px 0 60px #0003; }
+    .cart-panel.show { transform:none; }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--line); }
+    .panel-head h2 { margin:0; font-size:1.45rem; }
+    .close-btn { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--line); background:transparent; cursor:pointer; }
+    .cart-steps { display:flex; padding:14px 22px; border-bottom:1px solid var(--line); }
+    .cart-step { flex:1; color:#9b978e; font-size:.75rem; }
+    .cart-step b { display:block; color:inherit; }
+    .cart-step.current { color:var(--terracotta); }
+    .panel-body { flex:1; overflow:auto; padding:18px 22px; }
+    .cart-line { display:grid; grid-template-columns:60px 1fr auto; gap:11px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+    .cart-line img { width:60px; height:60px; object-fit:cover; }
+    .cart-line h4 { margin:0 0 3px; font:600 1rem/1.2 var(--serif); }
+    .cart-line small { display:block; color:var(--muted); font-size:.74rem; }
+    .cart-line .line-price { align-self:start; text-align:right; font-size:.82rem; font-weight:700; }
+    .line-remove { display:block; margin:5px 0 0 auto; padding:0; border:0; color:var(--terracotta); background:transparent; cursor:pointer; font-size:.75rem; }
+    .cart-empty { padding:40px 10px; text-align:center; color:var(--muted); }
+    .cart-actions { display:flex; align-items:center; justify-content:space-between; margin-bottom:5px; font-size:.88rem; }
+    .text-btn { padding:4px 0; border:0; color:var(--terracotta); background:transparent; cursor:pointer; font-size:.78rem; }
+    .continue-link { display:inline-block; margin:13px 0 2px; color:var(--terracotta); font-size:.8rem; text-decoration:none; }
+    .cart-empty svg { width:42px; height:42px; color:var(--terracotta); }
+    .delivery-types { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:16px 0; }
+    .delivery-types label { position:relative; }
+    .delivery-types input { position:absolute; opacity:0; }
+    .delivery-types span { display:block; padding:11px 8px; border:1px solid var(--line); text-align:center; cursor:pointer; font-size:.82rem; }
+    .delivery-types input:checked+span { color:white; border-color:var(--charcoal); background:var(--charcoal); }
+    .panel-foot { padding:16px 22px 20px; border-top:1px solid var(--line); background:white; }
+    .totals div { display:flex; justify-content:space-between; gap:15px; margin:4px 0; color:var(--muted); font-size:.86rem; }
+    .totals .total { margin:10px 0 14px; color:var(--ink); font-size:1.15rem; font-weight:700; }
+    .panel-foot .btn { width:100%; }
+    .step-view { display:none; }
+    .step-view.active { display:block; }
+    .step-view h3 { margin:0 0 14px; font-size:1.25rem; }
+    .step-view .field { min-height:43px; }
+    .checkout-summary { padding:12px; margin:12px 0; background:var(--cream); font-size:.84rem; }
+    .checkout-summary p { margin:4px 0; }
+    .promo-code { display:flex; gap:7px; margin:10px 0; }
+    .promo-code .field { min-height:39px; }
+    .promo-code button { padding:7px 12px; border:0; background:var(--olive); color:white; cursor:pointer; }
+    .notice { min-height:18px; margin:5px 0; color:var(--terracotta); font-size:.78rem; }
+    .modal-backdrop { position:fixed; z-index:60; inset:0; display:none; place-items:center; padding:20px; overflow:auto; background:#13130fc7; }
+    .modal-backdrop.show { display:grid; }
+    .modal { position:relative; width:min(850px,100%); max-height:min(90vh,850px); overflow:auto; background:var(--paper); box-shadow:0 25px 90px #0005; }
+    .modal-close { position:absolute; z-index:2; top:12px; right:12px; background:#fcfaf6e8; }
+    .product-modal-grid { display:grid; grid-template-columns:1fr 1fr; }
+    .product-modal-grid>img { width:100%; height:100%; min-height:480px; object-fit:cover; }
+    .modal-info { padding:42px 32px 30px; }
+    .modal-info h2 { font-size:2rem; }
+    .modal-info p,.modal-info li { color:var(--muted); font-size:.9rem; }
+    .modal-info ul { padding-left:19px; }
+    .modal-info label { display:grid; gap:5px; margin:13px 0; font-size:.83rem; font-weight:700; }
+    .checks { display:flex; flex-wrap:wrap; gap:9px; }
+    .checks label { display:flex; align-items:center; gap:5px; margin:0; font-weight:500; }
+    .checks input { accent-color:var(--terracotta); }
+    .modal-total { display:flex; justify-content:space-between; margin:17px 0; font-weight:700; }
+    .gallery-modal { width:min(1000px,100%); background:#161713; }
+    .gallery-modal img { max-height:76vh; width:100%; object-fit:contain; }
+    .gallery-controls { display:flex; align-items:center; justify-content:space-between; padding:10px 15px; color:white; }
+    .toast { position:fixed; z-index:80; left:50%; bottom:28px; transform:translate(-50%,160%); padding:12px 20px; background:var(--charcoal); color:white; box-shadow:var(--shadow); transition:transform .25s; font-size:.88rem; }
+    .toast.show { transform:translate(-50%,0); }
+    .float-wa { position:fixed; z-index:25; right:22px; bottom:22px; display:grid; place-items:center; width:54px; height:54px; color:white; background:#278a52; border-radius:50%; box-shadow:0 8px 26px #0003; }
+    .float-wa svg { width:25px; }
+    .mobile-bar { display:none; }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .6s,transform .6s; }
+    .reveal.in-view { opacity:1; transform:none; }
+    @media(max-width:1000px) {
+      .nav-links { gap:13px; }
+      .nav-links a { font-size:.79rem; }
+      .order-nav { display:none; }
+      .product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .filter-row { grid-template-columns:1fr 1fr 1fr; }
+      .search-wrap { grid-column:1/-1; }
+    }
+    @media(max-width:760px) {
+      :root { --header-h:66px; }
+      .wrap { width:min(100% - 34px,600px); }
+      .section { padding:72px 0; }
+      .header .wrap { width:calc(100% - 28px); }
+      .menu-trigger { display:grid; place-items:center; }
+      .menu-trigger svg { width:21px; }
+      .nav-actions { gap:7px; }
+      .cart-trigger { padding:8px; }
+      .cart-trigger .cart-label { display:none; }
+      .nav-links { display:none; position:absolute; top:var(--header-h); left:0; right:0; padding:10px 22px 18px; background:#191a17f7; border-top:1px solid #ffffff19; }
+      .nav-links.open { display:grid; gap:0; animation:menu-in .2s ease-out; }
+      @keyframes menu-in { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:none; } }
+      .nav-links a { padding:12px 0; font-size:.95rem; border-bottom:1px solid #ffffff17; }
+      .nav-links a.active:after { display:none; }
+      .hero { min-height:760px; min-height:92svh; padding:calc(var(--header-h) + 65px) 0 45px; }
+      .hero:before { background:linear-gradient(90deg,#171714dd,#1b1913a1 70%,#19181368),linear-gradient(0deg,#191a17bb,transparent 70%),url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=80") 56%/cover; }
+      .hero-content { grid-template-columns:1fr; gap:30px; }
+      .hero h1 { font-size:clamp(3.2rem,15vw,5.6rem); }
+      .hero-copy>p { max-width:440px; font-size:.96rem; }
+      .hero-note { justify-self:start; width:min(100%,360px); padding:14px 17px; }
+      .hero-note hr { margin:10px 0; }
+      .trust-inner { display:grid; grid-template-columns:1fr 1fr; padding:17px 0; gap:13px; }
+      .trust-item { font-size:.76rem; gap:8px; }
+      .trust-item strong { font-size:.8rem; }
+      .section-head { align-items:start; flex-direction:column; gap:14px; margin-bottom:25px; }
+      .how-grid { grid-template-columns:1fr; gap:11px; }
+      .how-card { display:grid; grid-template-columns:40px 1fr; column-gap:12px; padding:18px; }
+      .how-card .step { grid-row:span 2; }
+      .how-card h3 { margin:0 0 4px; }
+      .filter-panel { padding:9px 0; }
+      .filter-row { grid-template-columns:1fr 1fr; gap:7px; }
+      .search-wrap { grid-column:1/-1; }
+      .field,.select { min-height:42px; padding:8px 10px; font-size:.82rem; }
+      .chips { margin-inline:-2px; }
+      .chip { padding:7px 12px; }
+      .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      .product-photo { aspect-ratio:1.18; }
+      .product-info { padding:11px 10px; }
+      .product-info h3 { font-size:1rem; }
+      .product-info p { min-height:48px; font-size:.75rem; }
+      .product-bottom { margin-top:10px; }
+      .price { font-size:1rem; }
+      .small-add { min-height:33px; padding:6px 8px; font-size:.7rem; }
+      .badge { top:8px; left:8px; font-size:.58rem; }
+      .region-tag { right:6px; bottom:6px; font-size:.63rem; }
+      .feature-track { grid-auto-columns:minmax(77%,1fr); }
+      .feature-card { min-height:320px; }
+      .promo-grid { grid-template-columns:1fr; }
+      .promo { min-height:260px; }
+      .story-grid { grid-template-columns:1fr; gap:35px; }
+      .story-photo { min-height:390px; }
+      .story-photo .main-photo { width:87%; height:88%; }
+      .story-photo .inset-photo { width:47%; height:42%; }
+      .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:150px 150px 150px; }
+      .gallery-item:first-child { grid-row:span 2; }
+      .visit-grid { grid-template-columns:1fr; gap:48px; }
+      .footer-grid { flex-direction:column; }
+      .mobile-bar { position:fixed; z-index:28; inset:auto 0 0; display:grid; grid-template-columns:repeat(4,1fr); padding:7px 5px calc(7px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#fcfaf6f5; backdrop-filter:blur(12px); }
+      .mobile-bar a,.mobile-bar button { display:grid; justify-items:center; gap:2px; border:0; padding:3px; background:transparent; color:#59584f; text-decoration:none; font-size:.64rem; }
+      .mobile-bar svg { width:20px; height:20px; }
+      .mobile-bar .mobile-cart-count { position:absolute; top:0; margin-left:20px; min-width:15px; height:15px; border-radius:50%; background:var(--terracotta); color:white; font-size:.6rem; }
+      .float-wa { right:15px; bottom:78px; width:48px; height:48px; }
+      body { padding-bottom:56px; }
+      .product-modal-grid { grid-template-columns:1fr; }
+      .product-modal-grid>img { height:250px; min-height:0; }
+      .modal-info { padding:23px; }
+      .modal-info h2 { font-size:1.65rem; }
+      .review-panel { padding:24px 16px; }
+      .two-col { gap:8px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Tizón, inicio"><span class="brand-mark"><i data-lucide="flame"></i></span>Tizón</a>
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a><a href="#carta">Carta</a><a href="#promociones">Promociones</a>
+        <a href="#nosotros">Nosotros</a><a href="#reservas">Reservas</a><a href="#contacto">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-trigger" id="openCart" aria-label="Abrir carrito, 0 productos"><i data-lucide="shopping-bag"></i><span class="cart-label">Mi pedido</span><span class="cart-count" id="cartCount">0</span></button>
+        <a class="btn order-nav" href="#carta">Pedir ahora <i data-lucide="arrow-up-right"></i></a>
+        <button class="icon-btn menu-trigger" id="menuTrigger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="wrap hero-content">
+        <div class="hero-copy">
+          <div class="hero-kicker text-orange-300">Cocina colombiana · Bogotá</div>
+          <div class="open-state" id="openState"><span class="open-dot"></span><span id="openText">Consultando horario local…</span></div>
+          <h1>El auténtico<br>sabor de <em>Colombia.</em></h1>
+          <p>Recetas con memoria, ingredientes de nuestra tierra y el carácter inconfundible del fuego. Una mesa colombiana, hecha para compartir.</p>
+          <div class="hero-buttons"><a class="btn" href="#carta">Explorar carta <i data-lucide="arrow-down"></i></a><button class="btn secondary" data-open-cart>Pedir ahora <i data-lucide="shopping-bag"></i></button></div>
+        </div>
+        <aside class="hero-note" aria-label="Información de servicio">
+          <strong>El fuego ya está encendido.</strong><p>Preparamos cada pedido al momento, con el cuidado de la cocina de casa.</p>
+          <hr><p><span class="accent">Domicilios</span> · Desde <span id="deliveryStart"></span></p><p><span class="accent">Tiempo estimado</span> · 35–45 min</p><p><span class="accent">Detalle de la casa</span> · Gratis desde <span id="freeDeliveryThreshold"></span></p>
+        </aside>
+      </div>
+    </section>
+    <div class="trust"><div class="wrap trust-inner">
+      <div class="trust-item"><i data-lucide="flame"></i><span><strong>Al fuego, sin afán</strong>Sabores hechos al momento</span></div>
+      <div class="trust-item"><i data-lucide="leaf"></i><span><strong>Producto local</strong>Ingredientes de nuestra tierra</span></div>
+      <div class="trust-item"><i data-lucide="clock-3"></i><span><strong>35–45 minutos</strong>Tiempo estimado de domicilio</span></div>
+      <div class="trust-item"><i data-lucide="map-pin"></i><span><strong>Bogotá, Colombia</strong>Chapinero y zonas cercanas</span></div>
+    </div></div>
+    <section class="section" id="domicilio">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Así de fácil</div><h2>Una buena mesa,<br>en tres momentos.</h2><p class="lede">Arma tu pedido desde la carta. Nosotros lo organizamos para que nos escribas por WhatsApp.</p></div></div>
+        <div class="how-grid">
+          <article class="how-card"><span class="step">01</span><h3>Elige lo que te antoja</h3><p>Explora platos por categoría o región. Consulta ingredientes y personaliza cada preparación.</p></article>
+          <article class="how-card"><span class="step">02</span><h3>Cuéntanos dónde</h3><p>Elige domicilio o recogida. Verás el subtotal y el costo de entrega antes de enviar.</p></article>
+          <article class="how-card"><span class="step">03</span><h3>Envíanos tu solicitud</h3><p>WhatsApp abrirá el detalle del pedido. El restaurante confirmará disponibilidad y tiempo.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section menu-section" id="carta">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Cocina de aquí</div><h2>La carta de Tizón</h2><p class="lede">Clásicos colombianos, preparaciones al fuego y antojos para cualquier hora.</p></div><div class="eyebrow">Precios en COP</div></div>
+      </div>
+      <div class="filter-panel"><div class="wrap">
+        <div class="filter-row">
+          <div class="search-wrap"><i data-lucide="search"></i><input id="searchInput" class="field" type="search" placeholder="Busca un plato o ingrediente…" aria-label="Buscar por nombre, ingredientes o categoría"></div>
+          <select id="regionFilter" class="select" aria-label="Filtrar por región"></select>
+          <select id="minPrice" class="select" aria-label="Precio mínimo"></select>
+          <select id="maxPrice" class="select" aria-label="Precio máximo"></select>
+        </div>
+        <div class="chips" id="categoryChips" role="group" aria-label="Filtrar por categoría"></div>
+      </div></div>
+      <div class="wrap"><div class="results-line"><span id="resultCount" aria-live="polite"></span><button class="icon-btn" id="clearFilters" aria-label="Limpiar filtros"><i data-lucide="rotate-ccw"></i> Limpiar</button></div><div class="product-grid" id="productGrid"></div></div>
+    </section>
+    <section class="section featured" id="destacados">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Favoritos de la casa</div><h2>Colombia servida a la mesa</h2><p class="lede">Platos con identidad, de esas recetas que uno reconoce desde el primer aroma.</p></div><div class="feature-tools"><button class="circle-btn" id="featurePrev" aria-label="Platos anteriores"><i data-lucide="arrow-left"></i></button><button class="circle-btn" id="featureNext" aria-label="Más platos"><i data-lucide="arrow-right"></i></button></div></div>
+        <div class="feature-track" id="featureTrack"></div>
+      </div>
+    </section>
+    <section class="section promos" id="promociones">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Para compartir y celebrar</div><h2>Promociones de la casa</h2><p class="lede">Combos de demostración con precios definidos. Los descuentos aplican sobre estos combos.</p></div></div>
+        <div class="promo-grid" id="promoGrid"></div>
+      </div>
+    </section>
+    <section class="section story" id="nosotros">
+      <div class="wrap story-grid">
+        <div class="story-photo reveal">
+          <img class="main-photo" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=82" alt="Ambiente cálido de un restaurante" loading="lazy">
+          <img class="inset-photo" src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=650&q=80" alt="Preparación artesanal en cocina" loading="lazy">
+        </div>
+        <div class="story-copy reveal"><div class="eyebrow">Nuestra historia</div><h2>La memoria también se cocina.</h2>
+          <p>Tizón nació de una idea sencilla: cocinar como se cocina en casa los domingos, pero con brasas de verdad. Volver a los sabores que reúnen a la familia y darles el tiempo que merecen.</p>
+          <p>Somos un restaurante ficticio creado para celebrar la diversidad de la cocina colombiana. En esta carta de demostración conviven recetas de distintas regiones, producto local y una mirada contemporánea, siempre con respeto por el origen.</p>
+          <p>Nuestra filosofía es clara: ingredientes honestos, atención cercana y calidad en cada detalle. El chef y el equipo representan, de forma ilustrativa, a quienes mantienen viva la tradición gastronómica del país.</p>
+          <ul class="origin-list"><li><strong>Papas criollas</strong>Boyacá</li><li><strong>Café de origen</strong>Huila</li><li><strong>Queso campesino</strong>Sabana de Bogotá</li><li><strong>Frutas y hierbas</strong>Regiones de Colombia</li></ul>
+        </div>
+      </div>
+      <div class="wrap gallery">
+        <div class="section-head"><div><div class="eyebrow">Un vistazo a la experiencia</div><h2>Hecho para quedarse.</h2></div></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+    <section class="section reviews" id="opiniones">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Lo que se disfruta</div><h2>Voces de nuestra mesa</h2><p class="lede">Opiniones ilustrativas que reflejan la experiencia que queremos ofrecer.</p></div></div>
+        <div class="review-panel" aria-live="polite"><div class="stars" id="reviewStars">★★★★★</div><blockquote class="review-quote" id="reviewQuote"></blockquote><div class="review-author" id="reviewAuthor"></div><div class="review-controls" id="reviewControls"></div></div>
+        <p class="demo-note">Testimonios y calificaciones de ejemplo, no corresponden a reseñas verificadas.</p>
+      </div>
+    </section>
+    <section class="section visit" id="reservas">
+      <div class="wrap visit-grid">
+        <div><div class="eyebrow">Nos encantará recibirte</div><h2>Guarda un lugar en la mesa.</h2><p class="lede">Envíanos tu solicitud de reserva por WhatsApp. El equipo del restaurante debe confirmar disponibilidad.</p>
+          <form class="form-grid" id="reservationForm">
+            <label>Nombre completo<input class="field" id="rName" required autocomplete="name" maxlength="100"></label>
+            <div class="two-col"><label>Teléfono<input class="field" id="rPhone" type="tel" required autocomplete="tel" inputmode="tel"></label><label>Número de personas<select class="select" id="rPeople" required><option value="">Elige…</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7 o más</option></select></label></div>
+            <div class="two-col"><label>Fecha<input class="field" id="rDate" type="date" required></label><label>Hora<select class="select" id="rTime" required></select></label></div>
+            <label>Celebración<select class="select" id="rOccasion"><option>Visita general</option><option>Cumpleaños</option><option>Aniversario</option><option>Reunión familiar</option><option>Otra celebración</option></select></label>
+            <label>Solicitudes especiales<textarea class="field" id="rNotes" rows="3" placeholder="Cuéntanos si necesitas algo especial"></textarea></label>
+            <p class="notice" id="reservationNotice" role="status"></p><button class="btn" type="submit">Solicitar por WhatsApp <i data-lucide="arrow-up-right"></i></button>
+          </form>
+        </div>
+        <div id="contacto"><div class="eyebrow">Visítanos</div><h2>En el corazón de Bogotá.</h2><p class="lede">Dirección y canales de contacto de demostración. Confirma los datos antes de visitar.</p>
+          <ul class="hours"><li><span>Lunes</span><strong>Cerrado</strong></li><li><span>Martes – jueves</span><strong>12:00 – 21:00</strong></li><li><span>Viernes – sábado</span><strong>12:00 – 23:00</strong></li><li><span>Domingo</span><strong>12:00 – 17:00</strong></li></ul>
+          <div class="contact-links">
+            <a id="contactWhatsapp" href="#" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle"></i><span id="whatsappLabel">WhatsApp</span></a>
+            <a id="instagramLink" href="#" target="_blank" rel="noopener noreferrer"><i data-lucide="camera"></i><span id="instagramLabel">Instagram</span></a>
+            <a id="facebookLink" href="#" target="_blank" rel="noopener noreferrer"><i data-lucide="share-2"></i><span>Facebook</span></a>
+            <a id="emailLink" href="#"><i data-lucide="mail"></i><span id="emailLabel">Correo electrónico</span></a>
+            <span><i data-lucide="map-pin"></i> <span id="contactAddress"></span></span>
+          </div>
+          <div class="faq" style="margin-top:30px"><div class="eyebrow">Antes de pedir</div><details><summary>¿El restaurante y los productos son reales?</summary><p>No. Tizón, el menú, los precios, la dirección y los testimonios son contenido demostrativo de portafolio.</p></details><details><summary>¿Cómo se confirma un pedido?</summary><p>El botón abre WhatsApp con una solicitud. El restaurante debe validar disponibilidad, domicilio y tiempo; la página no procesa pagos ni confirma pedidos.</p></details><details><summary>¿Puedo consultar alérgenos?</summary><p>Cada ficha de producto muestra una referencia de alérgenos. Al ser datos de demostración, confirma siempre los ingredientes con el restaurante antes de ordenar.</p></details></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-grid"><div><a class="brand" href="#inicio"><span class="brand-mark"><i data-lucide="flame"></i></span>Tizón</a><p>Cocina colombiana, tradición al fuego.</p><p>Un proyecto de demostración gastronómica.</p></div><div><p id="footerAddress"></p><p><a href="#contacto">Horarios y contacto</a></p><p>© <span id="year"></span> Tizón. Todos los derechos reservados.</p></div></div>
+    <div class="wrap nexbyte">Diseñado y desarrollado por <strong>Nexbyte</strong> — Soluciones Digitales. <a id="nexbyteLink" href="#" hidden>Portafolio</a><span> · Proyecto conceptual de portafolio.</span></div>
+  </footer>
+  <nav class="mobile-bar" aria-label="Navegación móvil"><a href="#inicio"><i data-lucide="house"></i><span>Inicio</span></a><a href="#carta"><i data-lucide="utensils"></i><span>Carta</span></a><button id="mobileCart" aria-label="Abrir carrito"><i data-lucide="shopping-bag"></i><span class="mobile-cart-count" id="mobileCount">0</span><span>Carrito</span></button><a href="#contacto"><i data-lucide="map-pin"></i><span>Contacto</span></a></nav>
+  <a class="float-wa" id="floatWhatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp de Tizón"><i data-lucide="message-circle"></i></a>
+  <div class="scrim" id="scrim"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Carrito de compras" aria-modal="true" role="dialog" inert>
+    <div class="panel-head"><h2>Tu pedido</h2><button class="close-btn icon-btn" id="closeCart" aria-label="Cerrar carrito"><i data-lucide="x"></i></button></div>
+    <div class="cart-steps"><div class="cart-step current" data-step-label="1"><b>01 · Resumen</b></div><div class="cart-step" data-step-label="2"><b>02 · Tus datos</b></div><div class="cart-step" data-step-label="3"><b>03 · Enviar</b></div></div>
+    <div class="panel-body">
+      <div class="step-view active" data-step="1"><div class="cart-actions"><strong>Productos</strong><button class="text-btn" type="button" id="emptyCart">Vaciar carrito</button></div><div id="cartItems"></div><a class="continue-link" href="#carta" data-close-cart>← Seguir mirando la carta</a><div class="delivery-types"><label><input type="radio" name="delivery" value="domicilio" checked><span><i data-lucide="bike"></i> Domicilio</span></label><label><input type="radio" name="delivery" value="recogida"><span><i data-lucide="store"></i> Recoger</span></label></div><div id="deliveryFields"><label class="form-grid">Zona de entrega<select class="select" id="zoneSelect"></select></label></div><div class="promo-code"><input class="field" id="promoInput" placeholder="Código promocional" aria-label="Código promocional"><button type="button" id="applyPromo">Aplicar</button></div><p class="notice" id="promoNotice" role="status"></p></div>
+      <div class="step-view" data-step="2"><h3>¿A quién entregamos?</h3><form id="customerForm" class="form-grid" novalidate>
+        <label>Nombre completo<input class="field" id="cName" required autocomplete="name" maxlength="100"></label>
+        <label>Teléfono<input class="field" id="cPhone" type="tel" required autocomplete="tel" inputmode="tel"></label>
+        <div id="customerAddress" class="form-grid"><label>Dirección<input class="field" id="cAddress" required autocomplete="street-address" placeholder="Calle, número, apto o casa"></label><label>Barrio<input class="field" id="cNeighborhood" required></label><label>Referencias de ubicación<input class="field" id="cReference" placeholder="Torre, portería, indicaciones"></label></div>
+        <label>Método de pago<select class="select" id="paymentMethod"><option>Efectivo</option><option>Nequi o Daviplata</option><option>Datáfono (tarjeta)</option></select></label>
+        <label>Observaciones<textarea class="field" id="orderNotes" rows="3" placeholder="Alergias, instrucciones o notas"></textarea></label>
+      </form><p class="notice" id="customerNotice" role="status"></p></div>
+      <div class="step-view" data-step="3"><h3>Revisa antes de enviar</h3><p>Se abrirá WhatsApp con tu solicitud. No se realizará ningún pago en esta página y el pedido solo se confirma cuando el restaurante te responda.</p><div class="checkout-summary" id="finalSummary"></div><p class="notice">Al continuar, WhatsApp se abrirá en una nueva pestaña para enviar el mensaje.</p></div>
+    </div>
+    <div class="panel-foot"><div class="totals"><div><span>Subtotal</span><strong id="subtotalValue">$0</strong></div><div><span id="deliveryLabel">Domicilio</span><strong id="deliveryValue">Elige zona</strong></div><div id="discountRow" hidden><span>Descuento</span><strong id="discountValue"></strong></div><div class="total"><span>Total</span><strong id="totalValue">$0</strong></div></div><p class="notice" id="cartNotice" role="status"></p><button class="btn" id="cartNext">Continuar</button><button class="btn" id="sendWhatsApp" hidden>Enviar solicitud por WhatsApp <i data-lucide="arrow-up-right"></i></button></div>
+  </aside>
+  <div class="modal-backdrop" id="productModal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalName"><button class="close-btn icon-btn modal-close" data-close-modal aria-label="Cerrar detalles"><i data-lucide="x"></i></button><div class="product-modal-grid"><img id="modalImage" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt=""><div class="modal-info"><div class="eyebrow" id="modalCategory"></div><h2 id="modalName"></h2><p id="modalDescription"></p><p><strong>Ingredientes</strong></p><ul id="modalIngredients"></ul><p><strong>Alérgenos:</strong> <span id="modalAllergens"></span></p><label>Acompañamiento<select class="select" id="modalSide"></select></label><div class="checks"><label><input type="checkbox" class="extra-check" value="queso" data-price="3000"> Queso extra (+$3.000)</label><label><input type="checkbox" class="extra-check" value="aguacate" data-price="4000"> Aguacate (+$4.000)</label><label><input type="checkbox" class="extra-check" value="salsa" data-price="1500"> Salsa de la casa (+$1.500)</label></div><label>Observaciones especiales<textarea class="field" id="modalNotes" rows="2" maxlength="180"></textarea></label><label>Cantidad<input class="field" id="modalQty" type="number" min="1" max="20" value="1"></label><div class="modal-total"><span>Total</span><strong id="modalTotal"></strong></div><button class="btn" id="modalAdd">Agregar al pedido</button></div></div></div></div>
+  <div class="modal-backdrop" id="galleryModal" aria-hidden="true"><div class="modal gallery-modal" role="dialog" aria-modal="true" aria-label="Galería de fotos"><button class="close-btn icon-btn modal-close" data-close-modal aria-label="Cerrar galería"><i data-lucide="x"></i></button><img id="galleryLarge" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Vista previa de la galería"><div class="gallery-controls"><button class="circle-btn" id="galleryPrev" aria-label="Foto anterior"><i data-lucide="arrow-left"></i></button><span id="galleryCaption"></span><button class="circle-btn" id="galleryNext" aria-label="Foto siguiente"><i data-lucide="arrow-right"></i></button></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    "use strict";
+    // Datos editables del restaurante. La información de contacto actual es ilustrativa.
+    const CONFIG = {
+      whatsapp: "573001234567", whatsappDisplay: "+57 300 123 4567",
+      timezone: "America/Bogota", minimumDelivery: 25000, freeDeliveryFrom: 80000,
+      address: "Calle 70 # 10-25, Chapinero, Bogotá",
+      instagramUrl: "https://instagram.com/tizon.bogota", instagramLabel: "@tizon.bogota",
+      facebookUrl: "https://facebook.com/", email: "hola@tizon.example",
+      portfolioUrl: "", promoCode: "TIZON10", promoMinimum: 60000, promoRate: 0.10,
+      zones: { "Chapinero":4000, "Teusaquillo":5000, "Usaquén":6000, "La Candelaria y Centro":6000, "Suba":8000, "Kennedy":9000 },
+      hours: { 0:[12,17], 1:null, 2:[12,21], 3:[12,21], 4:[12,21], 5:[12,23], 6:[12,23] },
+      categories: ["Entradas","Platos típicos","Carnes","Hamburguesas","Comida rápida","Sopas","Pescados","Bebidas","Postres","Combos y promociones"]
+    };
+    const IMG = {
+      bandeja:"photo-1547592180-85f173990554", meat:"photo-1544025162-d76694265947",
+      soup:"photo-1547592166-23ac45744acd", fish:"photo-1519708227418-c8fd9a32b7a2",
+      burger:"photo-1568901346375-23c9450c58cd", arepa:"photo-1604908176997-125f25cc6f3d",
+      dessert:"photo-1488477181946-6428a0291777", drink:"photo-1544145945-f90425340c7e",
+      chicken:"photo-1532550907401-a500c9a57435", fries:"photo-1573080496219-bb080dd4f877",
+      rice:"photo-1512058564366-18510be2db19", table:"photo-1559339352-11d035aa65de",
+      kitchen:"photo-1556911220-e15b29be8c8f", dining:"photo-1414235077428-338989a2e8c0"
+    };
+    const photo = (id,w=800) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+    const productData = [
+      ["ajiaco","Ajiaco santafereño",32000,"Sopas","Bogotá","Tres papas, pollo, mazorca, alcaparras y crema. Tradición servida con arroz y aguacate.","soup","Recomendado","pollo, papa criolla, papa sabanera, papa pastusa, mazorca, guascas, alcaparras, crema de leche, arroz, aguacate","Lácteos"],
+      ["sancocho","Sancocho de gallina",30000,"Sopas","Valle del Cauca","Caldo lento con gallina, yuca, plátano y mazorca. Acompañado de arroz.","soup","Popular","gallina, yuca, plátano, mazorca, papa, cilantro, arroz",""],
+      ["mondongo","Mondongo antioqueño",29000,"Sopas","Antioquia","Callo de res con papa, arveja, zanahoria y hierbas frescas.","soup","","callo de res, papa, arveja, zanahoria, tomate, cebolla, cilantro",""],
+      ["cazuela","Cazuela de mariscos",42000,"Sopas","Caribe","Camarón, calamar y pescado en salsa de coco, con arroz de coco.","soup","Popular","camarón, calamar, pescado, leche de coco, arroz, pimentón","Mariscos"],
+      ["changua","Changua boyacense",14000,"Sopas","Boyacá","Leche, huevo pochado, cebolla larga y cilantro con pan tostado.","soup","","leche, huevo, cebolla larga, cilantro, pan","Lácteos, huevo, gluten"],
+      ["bandeja","Bandeja paisa",38000,"Platos típicos","Antioquia","Fríjoles, arroz, chicharrón, carne molida, chorizo, huevo, maduro y aguacate.","bandeja","Popular","fríjoles, arroz, chicharrón, carne, chorizo, huevo, plátano, aguacate, arepa","Huevo"],
+      ["lechona","Lechona tolimense",34000,"Platos típicos","Tolima","Cerdo horneado relleno de arroz y arveja, con arepa y encurtido.","meat","Recomendado","cerdo, arroz, arveja, arepa, cebolla, especias",""],
+      ["sobrebarriga","Sobrebarriga a la criolla",35000,"Platos típicos","Bogotá","Sobrebarriga tierna en salsa criolla, papa, arroz y ensalada.","meat","","res, tomate, cebolla, papa, arroz, lechuga",""],
+      ["tamal","Tamal tolimense",18000,"Platos típicos","Tolima","Masa de maíz con cerdo, pollo, arveja y huevo, envuelta en hoja de plátano.","arepa","","maíz, cerdo, pollo, arveja, huevo, zanahoria","Huevo"],
+      ["mute","Mute santandereano",28000,"Platos típicos","Santander","Sopa espesa de maíz, costilla, garbanzos y verduras de la región.","soup","Nuevo","maíz, costilla de res, garbanzo, papa, ahuyama, cilantro",""],
+      ["churrasco","Churrasco a las brasas",44000,"Carnes","Llanos","Lomo de res a la brasa con papa criolla y chimichurri de cilantro.","meat","Popular","lomo de res, papa criolla, cilantro, ajo, aceite",""],
+      ["costillas","Costillas BBQ de panela",42000,"Carnes","Antioquia","Costilla de cerdo glaseada con panela, acompañada de papas rústicas.","meat","Recomendado","costilla de cerdo, panela, tomate, papa, especias",""],
+      ["punta","Punta de anca al carbón",46000,"Carnes","Llanos","Corte a la parrilla con arepa de maíz pelao y ensalada fresca.","meat","","punta de anca, maíz, tomate, lechuga, cebolla",""],
+      ["sobrebarrigaBrasa","Sobrebarriga a la brasa",39000,"Carnes","Cundinamarca","Corte marinado y asado al fuego, con papa criolla y hogao.","meat","","sobrebarriga, papa criolla, tomate, cebolla, cilantro",""],
+      ["chorizo","Chorizo santarrosano",26000,"Carnes","Antioquia","Chorizo artesanal a la parrilla con arepa y limón.","meat","Nuevo","chorizo de cerdo, maíz, limón",""],
+      ["hamburguesaTizon","Hamburguesa Tizón",32000,"Hamburguesas","Bogotá","Carne a la brasa, queso, cebolla caramelizada y salsa de la casa.","burger","Popular","res, pan brioche, queso, cebolla, lechuga, salsa","Lácteos, gluten"],
+      ["burgerCriolla","La Criolla",34000,"Hamburguesas","Antioquia","Carne, hogao, queso campesino, aguacate y papa ripio.","burger","Recomendado","res, pan, hogao, queso campesino, aguacate, papa","Lácteos, gluten"],
+      ["burgerPollo","Pollo crocante",29000,"Hamburguesas","Bogotá","Pollo crocante, repollo fresco y mayonesa de cilantro.","chicken","","pollo, pan, repollo, mayonesa, cilantro","Gluten, huevo"],
+      ["burgerVeg","Hamburguesa de lentejas",27000,"Hamburguesas","Cundinamarca","Torta de lentejas y especias, con aguacate y vegetales frescos.","burger","Nuevo","lentejas, pan, aguacate, tomate, lechuga, especias","Gluten"],
+      ["empanadas","Empanadas de pipián (3)",12000,"Entradas","Cauca","Empanadas doradas de papa y carne, servidas con ají de maní.","arepa","Popular","maíz, papa, carne, maní, tomate, cebolla","Maní"],
+      ["arepachoclo","Arepa de choclo con queso",16000,"Entradas","Andes","Maíz tierno a la plancha con mantequilla y queso campesino.","arepa","Recomendado","maíz tierno, queso campesino, mantequilla","Lácteos"],
+      ["patacones","Patacones con hogao",14000,"Entradas","Pacífico","Plátano verde crocante con hogao y queso costeño.","fries","","plátano, tomate, cebolla, queso costeño","Lácteos"],
+      ["carimanolas","Carimañolas (3)",13000,"Entradas","Caribe","Masa de yuca dorada rellena de carne, con suero costeño.","arepa","","yuca, carne, suero costeño, especias","Lácteos"],
+      ["buñuelos","Buñuelos (4)",9000,"Entradas","Andes","Buñuelos de queso y maíz, dorados por fuera y suaves por dentro.","dessert","","queso, almidón de yuca, maíz, huevo","Lácteos, huevo"],
+      ["chuzo","Chuzo desgranado",28000,"Comida rápida","Bogotá","Pollo y res con papa, maíz, queso y salsa de la casa.","fries","Popular","pollo, res, papa, maíz, queso, salsa","Lácteos"],
+      ["salchipapa","Salchipapa Tizón",22000,"Comida rápida","Bogotá","Papas doradas, salchicha, salsas y queso rallado.","fries","","papa, salchicha, queso, salsas","Lácteos"],
+      ["perro","Perro caliente artesanal",21000,"Comida rápida","Bogotá","Pan suave, salchicha, cebolla crocante y salsas de la casa.","burger","","pan, salchicha, cebolla, salsas","Gluten"],
+      ["pataconRelleno","Patacón relleno",24000,"Comida rápida","Caribe","Patacón crujiente con carne desmechada, hogao y queso costeño.","fries","Nuevo","plátano, res, tomate, cebolla, queso costeño","Lácteos"],
+      ["mojarra","Mojarra con arroz de coco",40000,"Pescados","Caribe","Mojarra crocante, arroz de coco, patacón y ensalada fresca.","fish","Popular","mojarra, arroz, coco, plátano, lechuga, tomate","Pescado"],
+      ["encocado","Encocado de pescado",39000,"Pescados","Pacífico","Pescado del día en salsa de coco y cilantro cimarrón, con arroz.","fish","Recomendado","pescado, leche de coco, cilantro cimarrón, tomate, arroz","Pescado"],
+      ["trucha","Trucha a la plancha",38000,"Pescados","Andes","Trucha dorada con papas criollas y ensalada de la huerta.","fish","","trucha, papa criolla, lechuga, tomate, limón","Pescado"],
+      ["cazuelaPescado","Arroz marinero",42000,"Pescados","Caribe","Arroz de la casa con camarones, calamar, pescado y vegetales.","rice","","arroz, camarón, calamar, pescado, verduras","Mariscos, pescado"],
+      ["limonada","Limonada de coco",10000,"Bebidas","Caribe","Limonada cremosa con coco fresco y hielo.","drink","Popular","limón, leche de coco, hielo",""],
+      ["lulo","Jugo de lulo",8000,"Bebidas","Andes","Lulo natural, preparado en agua o en leche.","drink","","lulo, agua o leche, azúcar","Lácteos opcional"],
+      ["chocolate","Chocolate santafereño",9000,"Bebidas","Bogotá","Chocolate caliente batido, servido con queso y pan.","drink","","cacao, leche, queso, pan","Lácteos, gluten"],
+      ["cafe","Café de origen Huila",6000,"Bebidas","Huila","Café filtrado de origen, cosechado en las montañas del Huila.","drink","Nuevo","café de origen, agua",""],
+      ["champus","Champús valluno",9000,"Bebidas","Valle del Cauca","Bebida fresca de maíz, lulo, piña y especias.","drink","","maíz, lulo, piña, panela, canela",""],
+      ["natas","Postre de natas",12000,"Postres","Bogotá","Postre tradicional de leche con canela y dulce de panela.","dessert","","leche, azúcar, canela","Lácteos"],
+      ["brevas","Brevas con arequipe",14000,"Postres","Andes","Brevas en almíbar, arequipe y queso fresco.","dessert","","brevas, azúcar, arequipe, queso","Lácteos"],
+      ["cocadas","Cocadas (3)",9000,"Postres","Caribe","Coco rallado caramelizado, dorado por fuera y suave al centro.","dessert","","coco, panela, azúcar",""],
+      ["arrozLeche","Arroz con leche",10000,"Postres","Colombia","Arroz cremoso con leche, canela y un toque de clavo.","dessert","","arroz, leche, canela, clavo, azúcar","Lácteos"],
+      ["comboPareja","Combo Brasas para dos",69000,"Combos y promociones","Bogotá","Dos carnes a la brasa, dos acompañamientos y dos limonadas. Precio especial de combo.","meat","Popular","res, papa criolla, ensalada, limón, coco",""],
+      ["comboFamilia","Combo Familiar Tizón",118000,"Combos y promociones","Colombia","Bandeja paisa, sobrebarriga, cuatro arepas, patacones y limonada grande. Precio especial.","bandeja","Recomendado","res, fríjoles, arroz, maíz, plátano, limón, coco",""],
+      ["comboAlmuerzo","Almuerzo de la casa",26000,"Combos y promociones","Bogotá","Plato del día ilustrativo con sopa, proteína, arroz y bebida. Pregunta por disponibilidad.","rice","Nuevo","arroz, proteína del día, verduras, sopa",""]
+    ].map(([id,name,price,category,region,description,image,badge,ingredients,allergens]) => ({
+      id,name,price,category,region,description,image:photo(IMG[image]),badge,ingredients:ingredients.split(", "),allergens:allergens||"Sin alérgenos declarados en la ficha; confirmar con el restaurante."
+    }));
+    const SIDES = ["Sin acompañamiento","Arroz blanco","Papa criolla","Ensalada de la huerta","Arepa de maíz"];
+    const PROMOS = [
+      {title:"Combo Brasas para dos",tag:"Para compartir",description:"Dos carnes a la brasa, dos acompañamientos y dos limonadas.",price:69000,was:82000,id:"comboPareja",image:IMG.meat},
+      {title:"Combo Familiar Tizón",tag:"Mesa completa",description:"Bandeja, sobrebarriga, arepas, patacones y limonada grande.",price:118000,was:139000,id:"comboFamilia",image:IMG.bandeja},
+      {title:"Almuerzo de la casa",tag:"Entre semana",description:"Sopa, proteína, arroz y bebida. Plato del día ilustrativo.",price:26000,was:null,id:"comboAlmuerzo",image:IMG.rice}
+    ];
+    const FEATURED = ["bandeja","ajiaco","sancocho","sobrebarriga","mojarra","arepachoclo","costillas"];
+    const GALLERY = [
+      ["Mesa de cocina colombiana",IMG.dining],["Producto fresco",IMG.arepa],["Cocina al fuego",IMG.kitchen],
+      ["Plato para compartir",IMG.bandeja],["Preparación de la casa",IMG.meat]
+    ];
+    const REVIEWS = [
+      {quote:"El sabor de las recetas de siempre, servido con muchísimo cariño.",author:"Mariana · opinión ilustrativa",stars:5},
+      {quote:"Una mesa generosa y sabores que invitan a volver a reunirse.",author:"Andrés · opinión ilustrativa",stars:5},
+      {quote:"La cocina colombiana tiene una historia deliciosa que contar.",author:"Laura · opinión ilustrativa",stars:5}
+    ];
+    const $ = id => document.getElementById(id);
+    const money = n => new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n);
+    const normal = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+    const findProduct = id => productData.find(p=>p.id===id);
+    let activeCategory="Todas", activeRegion="Todas", searchTerm="", minVal=0, maxVal=Infinity;
+    let cart=[], delivery="domicilio", selectedZone="", discountRate=0, discountCode="";
+    let currentProduct=null, reviewIndex=0, galleryIndex=0, checkoutStep=1, toastTimer, revealObserver, returnFocus=null;
+    const oldCartKey="tizon_carrito", cartKey="tizon_cart_v2";
+    function showToast(message) { $("toast").textContent=message; $("toast").classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2400); }
+    function restoreCart() {
+      try {
+        const stored=localStorage.getItem(cartKey);
+        if(stored) {
+          const parsed=JSON.parse(stored);
+          if(Array.isArray(parsed)) cart=parsed.filter(x=>findProduct(x.id)&&Number.isInteger(x.qty)&&x.qty>0).map(x=>({...x,qty:Math.min(x.qty,50),unit:findProduct(x.id).price+(Number(x.extraTotal)||0)}));
+        } else {
+          const old=JSON.parse(localStorage.getItem(oldCartKey)||"{}");
+          cart=Object.entries(old).filter(([id,q])=>findProduct(id)&&Number(q)>0).map(([id,q])=>({key:`${id}-legacy`,id,qty:Math.min(Number(q),50),side:"",extras:[],note:"",extraTotal:0,unit:findProduct(id).price}));
+          persistCart();
+        }
+      } catch(error) { console.warn("No se pudo recuperar el carrito guardado.",error); cart=[]; }
+    }
+    function persistCart() {
+      try { localStorage.setItem(cartKey,JSON.stringify(cart)); }
+      catch(error) { console.error("No se pudo guardar el carrito.",error); showToast("No pudimos guardar tu carrito en este navegador."); }
+    }
+    function lineSubtotal(line) { return line.qty*line.unit; }
+    function subtotal() { return cart.reduce((sum,line)=>sum+lineSubtotal(line),0); }
+    function itemCount() { return cart.reduce((sum,line)=>sum+line.qty,0); }
+    function deliveryCost() {
+      if(delivery!=="domicilio"||subtotal()>=CONFIG.freeDeliveryFrom) return 0;
+      return CONFIG.zones[selectedZone]||0;
+    }
+    function discountAmount() { return Math.round(subtotal()*discountRate); }
+    function total() { return Math.max(0,subtotal()-discountAmount()+deliveryCost()); }
+    function getImageUrl(image,w=800) { return image.includes("?")?image.replace(/w=\d+/,"w="+w):photo(image,w); }
+    function productCard(p) {
+      const count=cart.filter(l=>l.id===p.id).reduce((n,l)=>n+l.qty,0);
+      return `<article class="product reveal">
+        <div class="product-photo" data-detail="${p.id}" tabindex="0" role="button" aria-label="Ver detalles de ${p.name}">
+          <img src="${getImageUrl(p.image,600)}" alt="${p.name}" loading="lazy" decoding="async">
+          ${p.badge?`<span class="badge ${p.badge==="Nuevo"?"new":""}">${p.badge}</span>`:""}<span class="region-tag">${p.region}</span>
+        </div>        <div class="product-info"><h3>${p.name}</h3><p>${p.description}</p><div class="product-bottom"><strong class="price">${money(p.price)}</strong>
+        ${count?`<div class="qty-control"><button data-card-qty="-1" data-id="${p.id}" aria-label="Quitar una unidad de ${p.name}">−</button><span>${count}</span><button data-quick-add="${p.id}" aria-label="Agregar una unidad de ${p.name}">+</button></div>`:`<button class="small-add" data-quick-add="${p.id}" aria-label="Agregar ${p.name} al carrito"><i data-lucide="plus"></i> Agregar</button>`}</div>
+        <button class="icon-btn" data-detail="${p.id}" style="margin-top:9px;color:var(--muted);font-size:.76rem">Ver ingredientes y opciones <i data-lucide="arrow-up-right"></i></button></div></article>`;
+    }
+    function populateFilters() {
+      $("categoryChips").innerHTML=["Todas",...CONFIG.categories].map(c=>`<button class="chip" data-category="${c}" aria-pressed="${c==="Todas"}">${c}</button>`).join("");
+      const regions=[...new Set(productData.map(p=>p.region))].sort((a,b)=>a.localeCompare(b,"es"));
+      $("regionFilter").innerHTML=`<option>Todas</option>`+regions.map(x=>`<option>${x}</option>`).join("");
+      const prices=[0,10000,15000,20000,25000,30000,40000,50000,70000,100000];
+      $("minPrice").innerHTML=`<option value="0">Desde cualquier precio</option>`+prices.slice(1).map(v=>`<option value="${v}">Desde ${money(v)}</option>`).join("");
+      $("maxPrice").innerHTML=`<option value="Infinity">Hasta cualquier precio</option>`+prices.slice(1).map(v=>`<option value="${v}">Hasta ${money(v)}</option>`).join("");
+    }
+    function renderProducts() {
+      const list=productData.filter(p=>(activeCategory==="Todas"||p.category===activeCategory)
+        &&(activeRegion==="Todas"||p.region===activeRegion)
+        &&p.price>=minVal&&p.price<=maxVal
+        &&(!searchTerm||normal([p.name,p.description,p.category,p.region,...p.ingredients].join(" ")).includes(normal(searchTerm))));
+      $("productGrid").innerHTML=list.length?list.map(productCard).join():`<div class="empty-results"><i data-lucide="search-x"></i><h3>No encontramos ese plato</h3><p>Prueba otra palabra o elimina alguno de los filtros.</p></div>`;
+      $("resultCount").textContent=`${list.length} ${list.length===1?"producto":"productos"} · ${productData.length} opciones en la carta`;
+      icons(); revealItems();
+    }
+    function revealItems() {
+      const items=document.querySelectorAll(".reveal:not(.in-view)");
+      if(revealObserver) items.forEach(item=>revealObserver.observe(item));
+      else items.forEach(item=>item.classList.add("in-view"));
+    }
+    function cartLineHtml(line) {
+      const p=findProduct(line.id);
+      const options=[line.side&&line.side!=="Sin acompañamiento"?line.side:"",...(line.extras||[]),line.note?`Nota: ${line.note}`:""].filter(Boolean).join(" · ");
+      return `<div class="cart-line"><img src="${getImageUrl(p.image,160)}" alt="" loading="lazy"><div><h4>${p.name}</h4><small>${options||money(line.unit)+" c/u"}</small><div class="qty-control"><button data-qty="-1" data-key="${line.key}" aria-label="Quitar una unidad">−</button><span>${line.qty}</span><button data-qty="1" data-key="${line.key}" aria-label="Agregar una unidad">+</button></div></div><div class="line-price">${money(lineSubtotal(line))}<button class="line-remove" data-remove="${line.key}">Quitar</button></div></div>`;
+    }
+    function renderCart() {
+      if(discountRate&&subtotal()<CONFIG.promoMinimum){discountRate=0;discountCode="";$("promoNotice").textContent="La promoción requiere un subtotal mínimo de "+money(CONFIG.promoMinimum)+".";}
+      $("cartItems").innerHTML=cart.length?cart.map(cartLineHtml).join():`<div class="cart-empty"><i data-lucide="shopping-basket"></i><p>Tu carrito está vacío.</p><a href="#carta" class="btn dark" data-close-cart>Explorar carta</a></div>`;
+      $("cartCount").textContent=itemCount(); $("mobileCount").textContent=itemCount();
+      $("openCart").setAttribute("aria-label",`Abrir carrito, ${itemCount()} productos`);
+      $("deliveryFields").hidden=delivery!=="domicilio"; $("customerAddress").hidden=delivery!=="domicilio";
+      ["cAddress","cNeighborhood"].forEach(id=>$(id).required=delivery==="domicilio");
+      $("deliveryLabel").textContent=delivery==="domicilio"?"Domicilio":"Recogida en local";
+      $("deliveryValue").textContent=delivery==="recogida"?"Sin costo":subtotal()>=CONFIG.freeDeliveryFrom&&delivery==="domicilio"?"Gratis":selectedZone?money(deliveryCost()):"Elige zona";
+      $("subtotalValue").textContent=money(subtotal()); $("totalValue").textContent=money(total());
+      $("discountRow").hidden=!discountRate; $("discountValue").textContent=`− ${money(discountAmount())}`;
+      const message=delivery==="domicilio"&&cart.length&&subtotal()<CONFIG.minimumDelivery?`Pedido mínimo para domicilio: ${money(CONFIG.minimumDelivery)}.`:"";
+      $("cartNotice").textContent=message;
+      $("cartNext").disabled=!cart.length||!!message;
+      $("cartNext").textContent=checkoutStep===1?"Continuar con mis datos":checkoutStep===2?"Revisar solicitud":"Volver al resumen";
+      $("sendWhatsApp").hidden=checkoutStep!==3;
+      document.querySelectorAll(".step-view").forEach(el=>el.classList.toggle("active",Number(el.dataset.step)===checkoutStep));
+      document.querySelectorAll(".cart-step").forEach(el=>el.classList.toggle("current",Number(el.dataset.stepLabel)===checkoutStep));
+      if(checkoutStep===3) renderFinalSummary();
+      renderProducts(); icons();
+    }
+    function addToCart(id,options={}) {
+      const p=findProduct(id); if(!p) return;
+      const extras=options.extras||[], extraTotal=extras.reduce((s,x)=>s+({queso:3000,aguacate:4000,salsa:1500}[x]||0),0);
+      const key=[id,options.side||"",extras.slice().sort().join(","),options.note||""].join("|");
+      const line=cart.find(x=>x.key===key);
+      if(line) line.qty=Math.min(50,line.qty+(options.qty||1));
+      else cart.push({key,id,qty:Math.min(50,options.qty||1),side:options.side||"",extras,note:options.note||"",extraTotal,unit:p.price+extraTotal});
+      persistCart(); renderCart(); showToast(`${p.name} agregado al pedido`);
+    }
+    function openCart() {
+      returnFocus=document.activeElement;
+      $("cartPanel").classList.add("show"); $("scrim").classList.add("show"); $("cartPanel").removeAttribute("inert"); document.body.classList.add("locked"); $("closeCart").focus();
+    }
+    function closeCart() {
+      $("cartPanel").classList.remove("show"); $("scrim").classList.remove("show"); $("cartPanel").setAttribute("inert",""); document.body.classList.remove("locked");
+      if(returnFocus&&returnFocus.isConnected)returnFocus.focus();else $("openCart").focus();
+    }
+    function setCheckoutStep(step) {
+      checkoutStep=step; $("customerNotice").textContent=""; renderCart();
+    }
+    function renderFinalSummary() {
+      const lines=cart.map(l=>`<p>${l.qty} × ${findProduct(l.id).name} — ${money(lineSubtotal(l))}</p>`).join("");
+      const deliveryText=delivery==="domicilio"?`${selectedZone||"Zona pendiente"} · ${$("deliveryValue").textContent}`:"Recogida en el restaurante";
+      $("finalSummary").innerHTML=`${lines}<hr><p>Subtotal: <strong>${money(subtotal())}</strong></p><p>Domicilio: ${deliveryText}</p>${discountRate?`<p>Descuento: −${money(discountAmount())}</p>`:""}<p>Total: <strong>${money(total())}</strong></p>`;
+    }
+    function openProduct(id) {
+      const p=findProduct(id); if(!p)return; currentProduct=p;
+      $("modalImage").src=getImageUrl(p.image,1000); $("modalImage").alt=p.name;
+      $("modalCategory").textContent=`${p.category} · ${p.region}`; $("modalName").textContent=p.name;
+      $("modalDescription").textContent=p.description; $("modalIngredients").innerHTML=p.ingredients.map(i=>`<li>${i}</li>`).join("");
+      $("modalAllergens").textContent=p.allergens; $("modalSide").innerHTML=SIDES.map(s=>`<option>${s}</option>`).join("");
+      $("modalQty").value=1; $("modalNotes").value=""; document.querySelectorAll(".extra-check").forEach(x=>x.checked=false);
+      updateModalTotal(); openModal("productModal");
+    }
+    function updateModalTotal() {
+      if(!currentProduct)return;
+      const extras=[...document.querySelectorAll(".extra-check:checked")].reduce((n,x)=>n+Number(x.dataset.price),0);
+      const qty=Math.max(1,Math.min(20,Number($("modalQty").value)||1));
+      $("modalTotal").textContent=money((currentProduct.price+extras)*qty);
+    }
+    function openModal(id) { const el=$(id); returnFocus=document.activeElement; el.classList.add("show"); el.setAttribute("aria-hidden","false"); document.body.classList.add("locked"); el.querySelector(".modal-close").focus(); }
+    function closeModal(el) { el.classList.remove("show"); el.setAttribute("aria-hidden","true"); if(!$("cartPanel").classList.contains("show"))document.body.classList.remove("locked"); if(returnFocus&&returnFocus.isConnected)returnFocus.focus(); }
+    function renderPromos() {
+      $("promoGrid").innerHTML=PROMOS.map(p=>`<article class="promo"><img src="${photo(p.image,800)}" alt="${p.title}" loading="lazy"><span class="eyebrow">${p.tag}</span><h3>${p.title}</h3><p>${p.description}</p><div class="promo-price"><strong>${money(p.price)}</strong>${p.was?`<del>${money(p.was)}</del>`:""}<button class="small-add" data-quick-add="${p.id}" aria-label="Agregar ${p.title}"><i data-lucide="plus"></i> Añadir</button></div></article>`).join("");
+    }
+    function renderFeatured() {
+      $("featureTrack").innerHTML=FEATURED.map(id=>findProduct(id)).filter(Boolean).map(p=>`<article class="feature-card"><img src="${getImageUrl(p.image,700)}" alt="${p.name}" loading="lazy"><div class="feature-copy"><h3>${p.name}</h3><p>${p.description}</p><strong class="price">${money(p.price)}</strong><button class="small-add" data-detail="${p.id}"><i data-lucide="eye"></i> Consultar</button><button class="small-add" data-quick-add="${p.id}" aria-label="Añadir ${p.name}"><i data-lucide="plus"></i></button></div></article>`).join("");
+    }
+    function renderGallery() {
+      $("galleryGrid").innerHTML=GALLERY.map((g,i)=>`<button class="gallery-item" data-gallery="${i}" aria-label="Ampliar foto: ${g[0]}"><img src="${photo(g[1],700)}" alt="${g[0]}" loading="lazy"></button>`).join("");
+    }
+    function setGallery(index) {
+      galleryIndex=(index+GALLERY.length)%GALLERY.length;
+      $("galleryLarge").src=photo(GALLERY[galleryIndex][1],1400); $("galleryLarge").alt=GALLERY[galleryIndex][0]; $("galleryCaption").textContent=`${GALLERY[galleryIndex][0]} · ${galleryIndex+1}/${GALLERY.length}`;
+    }
+    function renderReview() {
+      const r=REVIEWS[reviewIndex]; $("reviewQuote").textContent=`“${r.quote}”`; $("reviewAuthor").textContent=r.author; $("reviewStars").textContent="★".repeat(r.stars);
+      $("reviewControls").innerHTML=REVIEWS.map((_,i)=>`<button data-review="${i}" aria-label="Ver testimonio ${i+1}" aria-current="${i===reviewIndex}"></button>`).join("");
+    }
+    function bogotaParts(date=new Date()) {
+      const parts=new Intl.DateTimeFormat("en-US",{timeZone:CONFIG.timezone,weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(date);
+      return Object.fromEntries(parts.map(p=>[p.type,p.value]));
+    }
+    function updateOpenStatus() {
+      const p=bogotaParts(), day={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday];
+      const range=CONFIG.hours[day], hour=Number(p.hour)+Number(p.minute)/60, isOpen=!!range&&hour>=range[0]&&hour<range[1];
+      $("openState").classList.toggle("is-open",isOpen);
+      $("openText").textContent=isOpen?"Abierto ahora · Hora de Bogotá":range?`Cerrado · Abrimos a las ${range[0]}:00`:"Cerrado hoy · Consulta nuestros horarios";
+    }
+    function todayBogota() {
+      const p=new Intl.DateTimeFormat("en-CA",{timeZone:CONFIG.timezone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+      const o=Object.fromEntries(p.map(x=>[x.type,x.value])); return `${o.year}-${o.month}-${o.day}`;
+    }
+    function setupReservation() {
+      $("rDate").min=todayBogota();
+      const options=[];
+      for(let h=12;h<=22;h++) for(const m of [0,30]) {
+        const hourText=`${String(h).padStart(2,"0")}:${m?"30":"00"}`;
+        if(h>22)continue;
+        const ampm=h<12?"a. m.":"p. m.", displayHour=h%12||12;
+        options.push({value:hourText,label:`${displayHour}:${m?"30":"00"} ${ampm}`});
+      }
+      $("rTime").innerHTML=`<option value="">Elige una hora…</option>`+options.map(o=>`<option value="${o.value}">${o.label}</option>`).join("");
+    }
+    function reservationIsOpen(dateValue,timeValue) {
+      if(!dateValue||!timeValue)return false;
+      const [y,m,d]=dateValue.split("-").map(Number), day=new Date(Date.UTC(y,m-1,d)).getUTCDay(), range=CONFIG.hours[day];
+      const [h,min]=timeValue.split(":").map(Number), time=h+min/60;
+      if(!range||time<range[0]||time>=range[1])return false;
+      if(dateValue===todayBogota()) {
+        const now=bogotaParts(), current=Number(now.hour)+Number(now.minute)/60;
+        if(time<=current)return false;
+      }
+      return true;
+    }
+    function validPhone(value) { return /^[+()\d .-]{7,20}$/.test(value.trim())&&value.replace(/\D/g,"").length>=7; }
+    function openWhatsApp(text) {
+      const url=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+      window.open(url,"_blank","noopener,noreferrer");
+    }
+    function sendOrder() {
+      if(!cart.length)return;
+      const dom=delivery==="domicilio", lines=cart.map(l=>`${l.qty} × ${findProduct(l.id).name} (${money(l.unit)} c/u)${l.side&&l.side!=="Sin acompañamiento"?` (${l.side})`:""}${l.extras&&l.extras.length?` + ${l.extras.join(", ")}`:""}${l.note?` · Nota: ${l.note}`:""} — ${money(lineSubtotal(l))}`).join("\n");
+      const text=`*Solicitud de pedido · Tizón (restaurante de demostración)*\n\n${lines}\n\nSubtotal: ${money(subtotal())}\n${discountRate?`Descuento ${discountCode}: -${money(discountAmount())}\n`:""}${dom?`Domicilio (${selectedZone}): ${deliveryCost()?money(deliveryCost()):"Gratis"}\n`:"Entrega: recogida en el restaurante\n"}*Total estimado: ${money(total())}*\n\nNombre: ${$("cName").value.trim()}\nTeléfono: ${$("cPhone").value.trim()}\n${dom?`Dirección: ${$("cAddress").value.trim()}\nBarrio: ${$("cNeighborhood").value.trim()}\nZona: ${selectedZone}\nReferencias: ${$("cReference").value.trim()||"No indicadas"}\n`:""}Pago preferido: ${$("paymentMethod").value}\nObservaciones: ${$("orderNotes").value.trim()||"Ninguna"}\n\nEsta es una solicitud; agradeceré confirmar disponibilidad, valor y tiempo.`;
+      openWhatsApp(text);
+      showToast("Solicitud preparada en WhatsApp; espera la confirmación del restaurante.");
+    }
+    function updateHoursForReservation() {
+      const date=$("rDate").value, selected=$("rTime").value;
+      [...$("rTime").options].forEach((opt,i)=>{ if(!opt.value)return; opt.disabled=!reservationIsOpen(date,opt.value); });
+      if(selected&&!reservationIsOpen(date,selected))$("rTime").value="";
+    }
+    function setupObservers() {
+      if(!("IntersectionObserver" in window)) { document.querySelectorAll(".reveal").forEach(e=>e.classList.add("in-view")); return; }
+      revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in-view");revealObserver.unobserve(e.target);}}),{threshold:.12});
+      document.querySelectorAll(".reveal").forEach(e=>revealObserver.observe(e));
+      const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("active",a.hash==="#"+e.target.id));}}),{rootMargin:"-25% 0px -65% 0px"});
+      document.querySelectorAll("main section[id]").forEach(s=>navObserver.observe(s));
+    }
+    function icons() { if(window.lucide)window.lucide.createIcons({attrs:{"aria-hidden":"true"}}); }
+    populateFilters();
+    $("zoneSelect").innerHTML=`<option value="">Elige tu zona</option>`+Object.entries(CONFIG.zones).map(([z,c])=>`<option value="${z}">${z} · ${money(c)}</option>`).join("");
+    $("modalSide").innerHTML=SIDES.map(s=>`<option>${s}</option>`).join("");
+    renderPromos(); renderFeatured(); renderGallery(); renderReview(); setupReservation(); restoreCart(); renderProducts(); renderCart(); updateOpenStatus();
+    $("year").textContent=new Date().getFullYear();
+    $("deliveryStart").textContent=money(Math.min(...Object.values(CONFIG.zones)));
+    $("freeDeliveryThreshold").textContent=money(CONFIG.freeDeliveryFrom);
+    $("contactAddress").textContent=`${CONFIG.address} (dirección ilustrativa)`;
+    $("footerAddress").textContent=CONFIG.address;
+    $("contactWhatsapp").href=`https://wa.me/${CONFIG.whatsapp}`;
+    $("floatWhatsapp").href=`https://wa.me/${CONFIG.whatsapp}`;
+    $("whatsappLabel").textContent=`WhatsApp · ${CONFIG.whatsappDisplay}`;
+    $("instagramLink").href=CONFIG.instagramUrl;
+    $("instagramLabel").textContent=`Instagram · ${CONFIG.instagramLabel}`;
+    $("facebookLink").href=CONFIG.facebookUrl;
+    $("emailLink").href=`mailto:${CONFIG.email}`;
+    $("emailLabel").textContent=CONFIG.email;
+    if(CONFIG.portfolioUrl){$("nexbyteLink").href=CONFIG.portfolioUrl;$("nexbyteLink").hidden=false;}
+    setInterval(updateOpenStatus,60000);
+    // Filters are normalized to match accents and case.
+    $("categoryChips").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderProducts();});
+    $("searchInput").addEventListener("input",e=>{searchTerm=e.target.value;renderProducts();});
+    $("regionFilter").addEventListener("change",e=>{activeRegion=e.target.value;renderProducts();});
+    $("minPrice").addEventListener("change",e=>{minVal=Number(e.target.value)||0;renderProducts();});
+    $("maxPrice").addEventListener("change",e=>{maxVal=e.target.value==="Infinity"?Infinity:Number(e.target.value);renderProducts();});
+    $("clearFilters").addEventListener("click",()=>{$("searchInput").value="";$("regionFilter").value="Todas";$("minPrice").value="0";$("maxPrice").value="Infinity";activeCategory="Todas";activeRegion="Todas";searchTerm="";minVal=0;maxVal=Infinity;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.category==="Todas")));renderProducts();});
+    document.addEventListener("click",e=>{
+      const quick=e.target.closest("[data-quick-add]"); if(quick){addToCart(quick.dataset.quickAdd);return;}
+      const cardQty=e.target.closest("[data-card-qty]"); if(cardQty){const line=[...cart].reverse().find(x=>x.id===cardQty.dataset.id);if(line){line.qty-=1;if(line.qty<=0)cart=cart.filter(x=>x!==line);persistCart();renderCart();}return;}
+      const detail=e.target.closest("[data-detail]"); if(detail){openProduct(detail.dataset.detail);return;}
+      const remove=e.target.closest("[data-remove]"); if(remove){cart=cart.filter(x=>x.key!==remove.dataset.remove);persistCart();renderCart();return;}
+      const qty=e.target.closest("[data-qty]"); if(qty){const l=cart.find(x=>x.key===qty.dataset.key);if(l){l.qty+=Number(qty.dataset.qty);if(l.qty<=0)cart=cart.filter(x=>x!==l);persistCart();renderCart();}return;}
+      const gal=e.target.closest("[data-gallery]"); if(gal){setGallery(Number(gal.dataset.gallery));openModal("galleryModal");return;}
+      const rev=e.target.closest("[data-review]"); if(rev){reviewIndex=Number(rev.dataset.review);renderReview();return;}
+      if(e.target.closest("[data-close-modal]")){const modal=e.target.closest(".modal-backdrop");if(modal)closeModal(modal);return;}
+      if(e.target.closest("[data-close-cart]")){closeCart();}
+    });
+    document.addEventListener("keydown",e=>{
+      if(e.key==="Escape"){document.querySelectorAll(".modal-backdrop.show").forEach(closeModal);if($("cartPanel").classList.contains("show"))closeCart();}
+      if(e.key==="Enter"&&e.target.matches("[data-detail]"))openProduct(e.target.dataset.detail);
+      if(e.key==="Tab") {
+        const modal=document.querySelector(".modal-backdrop.show .modal");
+        const dialog=modal||($("cartPanel").classList.contains("show")?$("cartPanel"):null);
+        if(dialog) {
+          const focusable=[...dialog.querySelectorAll('a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length);
+          if(!focusable.length)return;
+          const first=focusable[0],last=focusable[focusable.length-1];
+          if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+          else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+        }
+      }
+    });
+    $("productModal").addEventListener("click",e=>{if(e.target===$("productModal"))closeModal($("productModal"));});
+    $("galleryModal").addEventListener("click",e=>{if(e.target===$("galleryModal"))closeModal($("galleryModal"));});
+    document.querySelectorAll("[data-open-cart]").forEach(b=>b.addEventListener("click",openCart));
+    $("openCart").addEventListener("click",openCart); $("mobileCart").addEventListener("click",openCart); $("closeCart").addEventListener("click",closeCart); $("scrim").addEventListener("click",closeCart);
+    document.querySelectorAll('input[name="delivery"]').forEach(r=>r.addEventListener("change",()=>{delivery=r.value;renderCart();}));
+    $("zoneSelect").addEventListener("change",e=>{selectedZone=e.target.value;renderCart();});
+    $("cartNext").addEventListener("click",()=>{
+      if(checkoutStep===1){if(!cart.length)return;setCheckoutStep(2);}
+      else if(checkoutStep===2){if(!$("customerForm").reportValidity())return;if(!validPhone($("cPhone").value)){$("customerNotice").textContent="Escribe un número de teléfono válido.";return;}setCheckoutStep(3);}
+      else setCheckoutStep(1);
+    });
+    $("sendWhatsApp").addEventListener("click",sendOrder);
+    $("emptyCart").addEventListener("click",()=>{cart=[];discountRate=0;discountCode="";$("promoNotice").textContent="";persistCart();renderCart();showToast("Carrito vacío.");});
+    $("applyPromo").addEventListener("click",()=>{
+      const code=normal($("promoInput").value).replace(/\s/g,"");
+      if(code===normal(CONFIG.promoCode).toLowerCase()&&subtotal()>=CONFIG.promoMinimum){discountRate=CONFIG.promoRate;discountCode=CONFIG.promoCode;$("promoNotice").textContent=`Descuento de demostración del ${CONFIG.promoRate*100}% aplicado.`; }
+      else if(code===""){discountRate=0;discountCode="";$("promoNotice").textContent=`Escribe el código ${CONFIG.promoCode} para aplicar la promoción válida desde ${money(CONFIG.promoMinimum)}.`; }
+      else {discountRate=0;discountCode="";$("promoNotice").textContent=code===normal(CONFIG.promoCode).toLowerCase()?`El código aplica desde ${money(CONFIG.promoMinimum)}.`:`Código no válido. Prueba ${CONFIG.promoCode}.`; }
+      renderCart();
+    });
+    $("modalQty").addEventListener("input",updateModalTotal); document.querySelectorAll(".extra-check").forEach(x=>x.addEventListener("change",updateModalTotal));
+    $("modalAdd").addEventListener("click",()=>{if(!currentProduct)return;const extras=[...document.querySelectorAll(".extra-check:checked")].map(x=>x.value);addToCart(currentProduct.id,{qty:Math.max(1,Math.min(20,Number($("modalQty").value)||1)),side:$("modalSide").value,extras,note:$("modalNotes").value.trim()});closeModal($("productModal"));});
+    $("featurePrev").addEventListener("click",()=>$("featureTrack").scrollBy({left:-320,behavior:"smooth"})); $("featureNext").addEventListener("click",()=>$("featureTrack").scrollBy({left:320,behavior:"smooth"}));
+    $("galleryPrev").addEventListener("click",()=>setGallery(galleryIndex-1)); $("galleryNext").addEventListener("click",()=>setGallery(galleryIndex+1));
+    $("rDate").addEventListener("change",updateHoursForReservation);
+    $("reservationForm").addEventListener("submit",e=>{
+      e.preventDefault(); $("reservationNotice").textContent="";
+      if(!$("reservationForm").reportValidity())return;
+      if($("rDate").value<todayBogota()){$("reservationNotice").textContent="Selecciona una fecha de hoy en adelante.";return;}
+      if(!reservationIsOpen($("rDate").value,$("rTime").value)){$("reservationNotice").textContent="Ese día u hora está fuera del horario de atención.";return;}
+      if(!validPhone($("rPhone").value)){$("reservationNotice").textContent="Escribe un número de teléfono válido.";return;}
+      const text=`*Solicitud de reserva · Tizón (restaurante de demostración)*\nNombre: ${$("rName").value.trim()}\nTeléfono: ${$("rPhone").value.trim()}\nFecha: ${$("rDate").value}\nHora: ${$("rTime").selectedOptions[0].textContent}\nPersonas: ${$("rPeople").value}\nCelebración: ${$("rOccasion").value}\nSolicitudes: ${$("rNotes").value.trim()||"Ninguna"}\n\nSolicitud sujeta a confirmación del restaurante.`;
+      openWhatsApp(text);
+    });
+    $("menuTrigger").addEventListener("click",()=>{const open=$("navLinks").classList.toggle("open");$("menuTrigger").setAttribute("aria-expanded",String(open));$("menuTrigger").setAttribute("aria-label",open?"Cerrar menú":"Abrir menú");});
+    $("navLinks").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("navLinks").classList.remove("open");$("menuTrigger").setAttribute("aria-expanded","false");}));
+    setupObservers(); icons();
+  </script>
+</body>
+</html>
