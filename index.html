@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tizón · Cocina colombiana con domicilio en Bogotá</title>
+  <meta name="description" content="Pide platos típicos colombianos a domicilio en Bogotá: bandeja paisa, ajiaco, sancocho, empanadas y más. Arma tu pedido y envíalo por WhatsApp.">
+ 
+  <!-- Tipografías de Google Fonts (necesitan internet). Si no cargan, se usan las de respaldo. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+ 
+  <style>
+    /* ============ 1. COLORES Y MEDIDAS (cámbialos aquí y cambia toda la página) ============ */
+    :root {
+      --fondo: #F4F7FB;
+      --marino: #0E2A47;
+      --marino-2: #17406B;
+      --sol: #FFC72C;
+      --aji: #E63946;
+      --hoja: #22995A;
+      --tinta: #14243A;
+      --suave: #5B6B80;
+      --linea: #DFE6EF;
+      --blanco: #FFFFFF;
+      --sombra: 0 10px 30px rgba(14, 42, 71, 0.10);
+      --titulos: "Bricolage Grotesque", "Arial Black", Arial, sans-serif;
+      --texto: "DM Sans", Arial, sans-serif;
+    }
+ 
+    /* ============ 2. BASE ============ */
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    body { font-family: var(--texto); background: var(--fondo); color: var(--tinta); line-height: 1.6; font-size: 1.05rem; }
+    h1, h2, h3 { font-family: var(--titulos); line-height: 1.08; }
+    a { color: inherit; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 3px solid var(--aji); outline-offset: 3px; }
+    .contenedor { width: min(1140px, 100% - 2.5rem); margin-inline: auto; }
+    section { padding: 5rem 0; }
+    .titulo-seccion { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.6rem; }
+    .subtitulo { color: var(--suave); max-width: 58ch; margin-bottom: 2rem; }
+ 
+    .boton {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: var(--sol); color: var(--marino); font-weight: 700; font-size: 1rem;
+      text-decoration: none; padding: 0.85rem 1.6rem; border: 0; border-radius: 999px; cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .boton:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.18); }
+    .boton.borde { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.7); }
+    .boton.rojo { background: var(--aji); color: #fff; }
+    .boton:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+ 
+    /* ============ 3. ENCABEZADO ============ */
+    .encabezado { position: sticky; top: 0; z-index: 30; background: rgba(244,247,251,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+    .barra { display: flex; align-items: center; justify-content: space-between; height: 4rem; gap: 1rem; }
+    .logo { font-family: var(--titulos); font-weight: 800; font-size: 1.7rem; text-decoration: none; letter-spacing: -0.03em; color: var(--marino); }
+    .logo span { color: var(--aji); }
+    .enlaces { display: flex; gap: 1.6rem; align-items: center; }
+    .enlaces a { text-decoration: none; font-weight: 500; }
+    .enlaces a:hover { color: var(--aji); }
+    .acciones-barra { display: flex; align-items: center; gap: 0.6rem; }
+    .btn-carrito {
+      position: relative; background: var(--marino); color: #fff; border: 0; border-radius: 999px;
+      padding: 0.55rem 1.1rem; font-weight: 700; cursor: pointer; display: inline-flex; gap: 0.5rem; align-items: center;
+    }
+    .insignia {
+      background: var(--sol); color: var(--marino); border-radius: 999px; min-width: 1.5rem; height: 1.5rem;
+      display: inline-grid; place-items: center; font-size: 0.85rem; padding: 0 0.4rem;
+    }
+    .insignia.salto { animation: salto 0.35s; }
+    @keyframes salto { 50% { transform: scale(1.5); } }
+    .boton-menu { display: none; background: none; border: 2px solid var(--marino); color: var(--marino); border-radius: 10px; padding: 0.4rem 0.8rem; font-weight: 700; cursor: pointer; }
+ 
+    /* ============ 4. PORTADA ============ */
+    .portada {
+      position: relative; overflow: hidden; color: #fff; padding: 4.5rem 0 5.5rem;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255,199,44,0.30), transparent 42%),
+        radial-gradient(circle at 5% 100%, rgba(230,57,70,0.28), transparent 40%),
+        linear-gradient(160deg, var(--marino), var(--marino-2));
+    }
+    .portada .contenedor { position: relative; z-index: 1; display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+    .estado { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(255,255,255,0.12); border-radius: 999px; padding: 0.35rem 1rem; font-size: 0.95rem; margin-bottom: 1.4rem; }
+    .punto { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #999; }
+    .estado.abierto .punto { background: #4ADE80; box-shadow: 0 0 0 0 rgba(74,222,128,0.7); animation: pulso 1.8s infinite; }
+    .estado.cerrado .punto { background: var(--aji); }
+    @keyframes pulso { 70% { box-shadow: 0 0 0 10px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
+    .portada h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); font-weight: 800; letter-spacing: -0.04em; }
+    .portada h1 mark { background: none; color: var(--sol); }
+    .lema { font-size: 1.25rem; max-width: 34ch; margin: 1.2rem 0 1.6rem; color: #DCE7F3; }
+    .fichas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+    .ficha { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 0.35rem 1rem; font-size: 0.95rem; }
+    .acciones { display: flex; gap: 1rem; flex-wrap: wrap; }
+ 
+    /* Plato destacado que cambia solo */
+    .destacado { background: #fff; color: var(--tinta); border-radius: 28px; padding: 1.6rem; box-shadow: 0 24px 60px rgba(0,0,0,0.35); text-align: center; }
+    .destacado-contenido { transition: opacity 0.35s; }
+    .destacado-contenido.saliendo { opacity: 0; }
+    .destacado .circulo { width: 11rem; height: 11rem; margin: 0 auto 1rem; border-radius: 50%; background: radial-gradient(circle, #FFE7A0, var(--sol)); display: grid; place-items: center; font-size: 6rem; }
+    .destacado h2 { font-size: 1.9rem; }
+    .destacado .region-txt { color: var(--suave); font-size: 0.95rem; margin: 0.2rem 0 0.6rem; }
+    .destacado p.desc { font-size: 0.97rem; color: var(--suave); min-height: 3.2em; }
+    .destacado .fila-precio { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+    .destacado .precio { font-family: var(--titulos); font-weight: 800; font-size: 1.7rem; color: var(--aji); }
+    .puntos { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.2rem; }
+    .puntos button { width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 0; background: var(--linea); cursor: pointer; padding: 0; }
+    .puntos button[aria-current="true"] { background: var(--aji); width: 1.6rem; border-radius: 999px; }
+ 
+    /* Emojis decorativos flotando */
+    .flota { position: absolute; font-size: 2.4rem; opacity: 0.55; animation: flotar 7s ease-in-out infinite alternate; pointer-events: none; }
+    .flota:nth-child(1) { left: 4%; top: 12%; }
+    .flota:nth-child(2) { left: 46%; top: 6%; animation-delay: -2s; }
+    .flota:nth-child(3) { left: 40%; bottom: 8%; animation-delay: -4s; }
+    .flota:nth-child(4) { right: 3%; bottom: 10%; animation-delay: -1s; }
+    @keyframes flotar { to { transform: translateY(-18px) rotate(8deg); } }
+ 
+    /* ============ 5. CÓMO FUNCIONA EL DOMICILIO ============ */
+    .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .paso { background: var(--blanco); border-radius: 22px; padding: 1.6rem; box-shadow: var(--sombra); }
+    .paso .num { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--marino); color: var(--sol); font-family: var(--titulos); font-weight: 800; margin-bottom: 0.8rem; }
+    .paso h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+    .paso p { color: var(--suave); font-size: 0.98rem; }
+ 
+    /* ============ 6. CARTA ============ */
+    .carta { padding-top: 1rem; }
+    .filtros { position: sticky; top: 4rem; z-index: 20; background: var(--fondo); padding: 0.9rem 0; border-bottom: 1px solid var(--linea); margin-bottom: 1.6rem; }
+    .fila-filtros { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; }
+    .chips { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.3rem; flex: 1 1 100%; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: none; background: var(--blanco); border: 2px solid var(--linea); color: var(--tinta); border-radius: 999px; padding: 0.45rem 1.1rem; font-weight: 500; cursor: pointer; font-size: 1rem; }
+    .chip[aria-pressed="true"] { background: var(--marino); color: #fff; border-color: var(--marino); }
+    .buscador, .filtros select { font: inherit; padding: 0.65rem 1rem; border: 2px solid var(--linea); border-radius: 999px; background: var(--blanco); color: var(--tinta); }
+    .buscador { flex: 1 1 220px; }
+    .buscador:focus, .filtros select:focus { border-color: var(--marino); outline: none; }
+    .contador { color: var(--suave); font-size: 0.95rem; margin-bottom: 1rem; }
+ 
+    .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 1.4rem; }
+    .tarjeta { background: var(--blanco); border-radius: 24px; overflow: hidden; box-shadow: var(--sombra); display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+    .tarjeta:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(14,42,71,0.16); }
+    .foto { position: relative; height: 10.5rem; display: grid; place-items: center; overflow: hidden; }
+    .foto .emoji { font-size: 5rem; transition: transform 0.3s; }
+    .tarjeta:hover .foto .emoji { transform: scale(1.15) rotate(-6deg); }
+    .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cat-sopas { background: linear-gradient(135deg, #FFE9B0, #FFC97A); }
+    .cat-fuertes { background: linear-gradient(135deg, #FFD3D3, #FF9AA2); }
+    .cat-antojitos { background: linear-gradient(135deg, #D8F3DC, #95D5B2); }
+    .cat-postres { background: linear-gradient(135deg, #F5D9F7, #DDA8F0); }
+    .cat-bebidas { background: linear-gradient(135deg, #CDE8FF, #8FC7F5); }
+    .region { position: absolute; left: 0.8rem; bottom: 0.8rem; background: rgba(255,255,255,0.92); border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.82rem; font-weight: 700; color: var(--marino); }
+    .etiqueta { position: absolute; right: 0.8rem; top: 0.8rem; background: var(--aji); color: #fff; border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.82rem; font-weight: 700; }
+    .cuerpo-tarjeta { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
+    .cuerpo-tarjeta h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+    .cuerpo-tarjeta p { color: var(--suave); font-size: 0.95rem; flex: 1; }
+    .pie-tarjeta { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; gap: 0.5rem; }
+    .precio { font-family: var(--titulos); font-weight: 800; font-size: 1.35rem; color: var(--marino); }
+ 
+    .agregar { background: var(--sol); color: var(--marino); border: 0; border-radius: 999px; padding: 0.55rem 1.2rem; font-weight: 700; cursor: pointer; transition: transform 0.15s; }
+    .agregar:hover { transform: scale(1.06); }
+    .cantidad { display: inline-flex; align-items: center; gap: 0.2rem; background: var(--marino); border-radius: 999px; padding: 0.2rem; }
+    .cantidad button { width: 2rem; height: 2rem; border-radius: 50%; border: 0; background: var(--sol); color: var(--marino); font-size: 1.2rem; font-weight: 700; cursor: pointer; line-height: 1; }
+    .cantidad span { min-width: 1.6rem; text-align: center; color: #fff; font-weight: 700; }
+    .vacio { text-align: center; padding: 3rem 1rem; color: var(--suave); grid-column: 1 / -1; }
+ 
+    /* ============ 7. NOSOTROS ============ */
+    .nosotros { background: var(--marino); color: #fff; }
+    .nosotros .contenedor { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .nosotros p { margin-bottom: 1rem; max-width: 58ch; color: #DCE7F3; }
+    .origen { list-style: none; padding: 0; }
+    .origen li { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.18); display: flex; justify-content: space-between; gap: 1rem; }
+    .origen strong { font-family: var(--titulos); font-size: 1.2rem; }
+    .origen span { color: var(--sol); text-align: right; }
+ 
+    /* ============ 8. RESERVAS Y HORARIOS ============ */
+    .visita .contenedor { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    form.campos, .campos { display: grid; gap: 1rem; }
+    label { font-weight: 700; display: grid; gap: 0.35rem; font-size: 0.95rem; }
+    input, select, textarea { font: inherit; padding: 0.75rem 0.9rem; border: 2px solid var(--linea); border-radius: 14px; background: #fff; color: var(--tinta); width: 100%; }
+    input:focus, select:focus, textarea:focus { border-color: var(--marino); outline: none; }
+    .dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .horarios { list-style: none; padding: 0; margin: 1.2rem 0; }
+    .horarios li { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid var(--linea); gap: 1rem; }
+    .visita p { margin-bottom: 0.4rem; }
+ 
+    /* ============ 9. PIE DE PÁGINA ============ */
+    footer { background: #091C31; color: #B8C7D9; padding: 3rem 0; }
+    footer .contenedor { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    footer .logo { color: #fff; }
+    footer a { color: var(--sol); }
+    .aviso { font-size: 0.85rem; margin-top: 2rem; opacity: 0.7; }
+ 
+    /* ============ 10. CARRITO (PANEL LATERAL) ============ */
+    .fondo-oscuro { position: fixed; inset: 0; background: rgba(9,28,49,0.55); opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 40; }
+    .fondo-oscuro.visible { opacity: 1; pointer-events: auto; }
+    .panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--blanco); z-index: 50; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.3s ease; box-shadow: -10px 0 40px rgba(0,0,0,0.25); }
+    .panel.abierto { transform: none; }
+    .panel-cab { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.3rem; border-bottom: 1px solid var(--linea); }
+    .panel-cab h2 { font-size: 1.5rem; }
+    .cerrar { background: var(--fondo); border: 0; width: 2.4rem; height: 2.4rem; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+    .panel-cuerpo { flex: 1; overflow-y: auto; padding: 1.2rem 1.3rem; }
+    .item { display: grid; grid-template-columns: 3rem 1fr auto; gap: 0.8rem; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid var(--linea); }
+    .item .mini { width: 3rem; height: 3rem; border-radius: 14px; display: grid; place-items: center; font-size: 1.7rem; }
+    .item h4 { font-size: 1rem; line-height: 1.2; }
+    .item small { color: var(--suave); }
+    .item .total-linea { font-weight: 700; text-align: right; font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .item .cantidad button { width: 1.7rem; height: 1.7rem; font-size: 1rem; }
+    .carrito-vacio { text-align: center; color: var(--suave); padding: 2rem 0; }
+    .carrito-vacio .grande { font-size: 3.5rem; }
+ 
+    .tipo { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 1.3rem 0 1rem; }
+    .tipo label { position: relative; font-weight: 500; }
+    .tipo input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; cursor: pointer; }
+    .tipo span { display: block; text-align: center; padding: 0.7rem; border: 2px solid var(--linea); border-radius: 14px; }
+    .tipo input:checked + span { border-color: var(--marino); background: var(--marino); color: #fff; }
+    .tipo input:focus-visible + span { outline: 3px solid var(--aji); outline-offset: 2px; }
+    .panel-pie { border-top: 1px solid var(--linea); padding: 1rem 1.3rem 1.3rem; background: var(--fondo); }
+    .linea-total { display: flex; justify-content: space-between; margin-bottom: 0.3rem; color: var(--suave); }
+    .linea-total.grande { color: var(--tinta); font-family: var(--titulos); font-weight: 800; font-size: 1.4rem; margin: 0.5rem 0 0.8rem; }
+    .alerta { background: #FFF1D6; color: #7A5200; border-radius: 12px; padding: 0.6rem 0.9rem; font-size: 0.92rem; margin-bottom: 0.8rem; }
+    .panel-pie .boton { width: 100%; }
+ 
+    /* Barra flotante del pedido */
+    .barra-pedido { position: fixed; left: 50%; bottom: 1rem; transform: translate(-50%, 150%); z-index: 25; background: var(--aji); color: #fff; border: 0; border-radius: 999px; padding: 0.9rem 1.6rem; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: 0 10px 28px rgba(230,57,70,0.45); transition: transform 0.3s; display: flex; gap: 1rem; white-space: nowrap; }
+    .barra-pedido.visible { transform: translate(-50%, 0); }
+ 
+    /* Aviso corto (toast) */
+    .aviso-corto { position: fixed; top: 5rem; left: 50%; transform: translate(-50%, -200%); background: var(--marino); color: #fff; padding: 0.7rem 1.3rem; border-radius: 999px; z-index: 60; transition: transform 0.3s; font-weight: 500; }
+    .aviso-corto.visible { transform: translate(-50%, 0); }
+ 
+    /* ============ 11. CELULAR ============ */
+    @media (max-width: 860px) {
+      section { padding: 3.5rem 0; }
+      .portada .contenedor, .nosotros .contenedor, .visita .contenedor, .pasos { grid-template-columns: 1fr; gap: 2rem; }
+      .pasos { gap: 1rem; }
+      .boton-menu { display: block; }
+      .enlaces { display: none; position: absolute; top: 4rem; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 0.5rem 1.25rem 1rem; }
+      .enlaces.abierto { display: flex; }
+      .enlaces a { padding: 0.7rem 0; width: 100%; }
+      .flota { display: none; }
+      .btn-carrito .texto { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+ 
+<body>
+ 
+  <!-- ============ ENCABEZADO ============ -->
+  <header class="encabezado">
+    <div class="contenedor barra">
+      <a href="#inicio" class="logo">Tizón<span>.</span></a>
+      <nav class="enlaces" id="enlaces" aria-label="Principal">
+        <a href="#domicilio">Domicilio</a>
+        <a href="#carta">Carta</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#visitanos">Visítanos</a>
+      </nav>
+      <div class="acciones-barra">
+        <button class="btn-carrito" id="abrirCarrito" aria-label="Abrir mi pedido">
+          <span aria-hidden="true">🛒</span><span class="texto">Mi pedido</span>
+          <span class="insignia" id="insignia">0</span>
+        </button>
+        <button class="boton-menu" id="botonMenu" aria-expanded="false" aria-controls="enlaces">Menú</button>
+      </div>
+    </div>
+  </header>
+ 
+  <main>
+ 
+    <!-- ============ PORTADA ============ -->
+    <section class="portada" id="inicio">
+      <span class="flota" aria-hidden="true">🌶️</span>
+      <span class="flota" aria-hidden="true">🥑</span>
+      <span class="flota" aria-hidden="true">🍋</span>
+      <span class="flota" aria-hidden="true">🌽</span>
+ 
+      <div class="contenedor">
+        <div>
+          <!-- JavaScript cambia este texto según la hora real -->
+          <div class="estado" id="estado"><span class="punto"></span><span id="estadoTexto">Revisando horario…</span></div>
+          <h1>Sabor colombiano, <mark>directo a tu puerta.</mark></h1>
+          <p class="lema">Platos típicos hechos a las brasas y con receta de casa. Arma tu pedido y lo enviamos por WhatsApp.</p>
+          <div class="fichas">
+            <span class="ficha">🛵 Domicilio desde $4.000</span>
+            <span class="ficha">⏱️ 35 a 45 minutos</span>
+            <span class="ficha">🎁 Gratis desde $80.000</span>
+          </div>
+          <div class="acciones">
+            <a class="boton" href="#carta">Pedir ahora</a>
+            <a class="boton borde" href="#domicilio">Cómo funciona</a>
+          </div>
+        </div>
+ 
+        <!-- Tarjeta que rota entre los platos favoritos -->
+        <aside class="destacado" aria-label="Platos favoritos">
+          <div class="destacado-contenido" id="destacadoContenido"></div>
+          <div class="puntos" id="puntosDestacado"></div>
+        </aside>
+      </div>
+    </section>
+ 
+    <!-- ============ CÓMO FUNCIONA EL DOMICILIO ============ -->
+    <section id="domicilio">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">Pide en tres pasos</h2>
+        <p class="subtitulo">Sin descargar aplicaciones. Todo el pedido se envía a nuestro WhatsApp ya organizado.</p>
+        <div class="pasos">
+          <div class="paso"><span class="num">1</span><h3>Elige tus platos</h3><p>Filtra la carta por categoría o región y agrega lo que quieras a tu pedido.</p></div>
+          <div class="paso"><span class="num">2</span><h3>Completa tus datos</h3><p>Escribe tu dirección, elige tu zona y la forma de pago. Te mostramos el total con domicilio.</p></div>
+          <div class="paso"><span class="num">3</span><h3>Envía y recibe</h3><p>Se abre WhatsApp con tu pedido listo. Lo confirmamos y llega caliente a tu puerta.</p></div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- ============ CARTA ============ -->
+    <section class="carta" id="carta">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">La carta</h2>
+        <p class="subtitulo">Recetas de todas las regiones del país. Busca un plato o filtra por región.</p>
+ 
+        <div class="filtros">
+          <div class="fila-filtros">
+            <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+            <input class="buscador" id="buscador" type="search" placeholder="Buscar: ajiaco, arepa, coco…" aria-label="Buscar plato">
+            <select id="filtroRegion" aria-label="Filtrar por región"></select>
+          </div>
+        </div>
+ 
+        <p class="contador" id="contador" aria-live="polite"></p>
+        <div class="grilla" id="grilla"></div>
+      </div>
+    </section>
+ 
+    <!-- ============ NOSOTROS ============ -->
+    <section class="nosotros" id="nosotros">
+      <div class="contenedor">
+        <div>
+          <h2 class="titulo-seccion">Fuego lento, ingredientes de aquí</h2>
+          <p>Tizón nació de una idea simple: cocinar como se cocina en casa los domingos, pero sobre brasas de verdad. Las carnes se maduran un día antes, las arepas se muelen a diario y las salsas se hacen en la casa.</p>
+          <p>Trabajamos con productores pequeños y cambiamos parte de la carta según lo que llega cada semana.</p>
+        </div>
+        <ul class="origen" aria-label="De dónde vienen los ingredientes">
+          <li><strong>Papas criollas</strong><span>Boyacá</span></li>
+          <li><strong>Café</strong><span>Huila</span></li>
+          <li><strong>Queso campesino</strong><span>Sabana de Bogotá</span></li>
+          <li><strong>Lulo y guayaba</strong><span>Santander</span></li>
+          <li><strong>Carne de res</strong><span>Llanos Orientales</span></li>
+        </ul>
+      </div>
+    </section>
+ 
+    <!-- ============ VISÍTANOS Y RESERVAS ============ -->
+    <section class="visita" id="visitanos">
+      <div class="contenedor">
+        <div>
+          <h2 class="titulo-seccion">Reserva tu mesa</h2>
+          <p class="subtitulo">También puedes venir al local. Reserva y te abrimos WhatsApp con el mensaje listo.</p>
+          <form class="campos" id="formReserva">
+            <label>Nombre
+              <input type="text" id="rNombre" required autocomplete="name">
+            </label>
+            <div class="dos-col">
+              <label>Fecha
+                <input type="date" id="rFecha" required>
+              </label>
+              <label>Hora
+                <select id="rHora">
+                  <option>12:00 m.</option><option>1:00 p. m.</option><option>2:00 p. m.</option>
+                  <option>6:00 p. m.</option><option>7:00 p. m.</option><option>8:00 p. m.</option>
+                </select>
+              </label>
+            </div>
+            <label>Personas
+              <select id="rPersonas">
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7 o más</option>
+              </select>
+            </label>
+            <button class="boton rojo" type="submit">Reservar por WhatsApp</button>
+          </form>
+        </div>
+ 
+        <div>
+          <h2 class="titulo-seccion">Horarios</h2>
+          <ul class="horarios">
+            <li><span>Martes a jueves</span><strong>12:00 m. – 9:00 p. m.</strong></li>
+            <li><span>Viernes y sábado</span><strong>12:00 m. – 11:00 p. m.</strong></li>
+            <li><span>Domingo</span><strong>12:00 m. – 5:00 p. m.</strong></li>
+            <li><span>Lunes</span><strong>Cerrado</strong></li>
+          </ul>
+          <p><strong>Dirección:</strong> Calle 70 # 10-25, Chapinero, Bogotá</p>
+          <p><strong>WhatsApp:</strong> +57 300 123 4567</p>
+          <p><strong>Instagram:</strong> @tizon.bogota</p>
+        </div>
+      </div>
+    </section>
+ 
+  </main>
+ 
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer>
+    <div class="contenedor">
+      <div>
+        <a href="#inicio" class="logo">Tizón.</a>
+        <p>Cocina colombiana a las brasas.</p>
+      </div>
+      <div>
+        <p>Calle 70 # 10-25, Chapinero, Bogotá</p>
+        <p>© 2026 Tizón. Todos los derechos reservados.</p>
+      </div>
+    </div>
+    <div class="contenedor">
+      <p class="aviso">Sitio de demostración. Tizón es un restaurante ficticio creado como ejemplo de portafolio.</p>
+    </div>
+  </footer>
+ 
+  <!-- Barra flotante: aparece cuando hay platos en el pedido -->
+  <button class="barra-pedido" id="barraPedido" aria-label="Ver mi pedido">
+    <span id="barraCantidad">0 platos</span><span id="barraTotal">$0</span>
+  </button>
+ 
+  <div class="aviso-corto" id="aviso" role="status" aria-live="polite"></div>
+ 
+  <!-- ============ PANEL DEL PEDIDO ============ -->
+  <div class="fondo-oscuro" id="fondoOscuro"></div>
+  <aside class="panel" id="panel" aria-label="Mi pedido" inert>
+    <div class="panel-cab">
+      <h2>Tu pedido</h2>
+      <button class="cerrar" id="cerrarCarrito" aria-label="Cerrar pedido">✕</button>
+    </div>
+ 
+    <div class="panel-cuerpo">
+      <div id="itemsCarrito"></div>
+ 
+      <form class="campos" id="formPedido" novalidate>
+        <div class="tipo" role="radiogroup" aria-label="Tipo de entrega">
+          <label><input type="radio" name="tipo" value="domicilio" checked><span>🛵 Domicilio</span></label>
+          <label><input type="radio" name="tipo" value="local"><span>🏠 Recoger en el local</span></label>
+        </div>
+ 
+        <label>Nombre
+          <input type="text" id="pNombre" autocomplete="name" required>
+        </label>
+        <label>Celular
+          <input type="tel" id="pTelefono" autocomplete="tel" inputmode="tel" required>
+        </label>
+ 
+        <div id="bloqueDomicilio" class="campos">
+          <label>Zona de entrega
+            <select id="pZona" required></select>
+          </label>
+          <label>Dirección
+            <input type="text" id="pDireccion" placeholder="Calle, número, apto o casa" autocomplete="street-address" required>
+          </label>
+        </div>
+ 
+        <label>Forma de pago
+          <select id="pPago">
+            <option>Efectivo</option>
+            <option>Nequi o Daviplata</option>
+            <option>Datáfono (tarjeta)</option>
+          </select>
+        </label>
+        <label>Notas para la cocina
+          <textarea id="pNotas" rows="2" placeholder="Sin cebolla, ají aparte, etc."></textarea>
+        </label>
+      </form>
+    </div>
+ 
+    <div class="panel-pie">
+      <div class="alerta" id="alertaMinimo" hidden></div>
+      <div class="linea-total"><span>Subtotal</span><span id="tSubtotal">$0</span></div>
+      <div class="linea-total"><span id="tEtiquetaDom">Domicilio</span><span id="tDomicilio">$0</span></div>
+      <div class="linea-total grande"><span>Total</span><span id="tTotal">$0</span></div>
+      <button class="boton rojo" id="enviarPedido" type="submit" form="formPedido">Enviar pedido por WhatsApp</button>
+    </div>
+  </aside>
+ 
+ 
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    // ---------- 1. CONFIGURACIÓN DEL NEGOCIO (edita aquí) ----------
+    const NUMERO_WHATSAPP = "573001234567"; // código de país + número, sin + ni espacios
+    const PEDIDO_MINIMO = 25000;            // mínimo para domicilio
+    const DOMICILIO_GRATIS_DESDE = 80000;   // domicilio gratis desde este subtotal
+ 
+    // Zonas de entrega y su costo
+    const ZONAS = {
+      "Chapinero": 4000,
+      "Teusaquillo": 5000,
+      "Usaquén": 6000,
+      "La Candelaria y Centro": 6000,
+      "Suba": 8000,
+      "Kennedy": 9000
+    };
+ 
+    // Horario: día 0 = domingo, 1 = lunes... [hora de apertura, hora de cierre] en formato 24 h
+    const HORARIO = { 0: [12, 17], 1: null, 2: [12, 21], 3: [12, 21], 4: [12, 21], 5: [12, 23], 6: [12, 23] };
+ 
+    // ---------- 2. LA CARTA (edita, agrega o borra platos aquí) ----------
+    // cat: sopas | fuertes | antojitos | postres | bebidas
+    // fav: true -> sale con la etiqueta "Favorito" y en la portada
+    // img: (opcional) enlace a una foto real. Si lo dejas vacío se usa el emoji.
+    const CATEGORIAS = {
+      todo: "Todo",
+      sopas: "Sopas",
+      fuertes: "Platos fuertes",
+      antojitos: "Antojitos",
+      postres: "Postres",
+      bebidas: "Bebidas"
+    };
+ 
+    const PLATOS = [
+      // SOPAS
+      { id: "ajiaco", nombre: "Ajiaco santafereño", precio: 32000, cat: "sopas", region: "Bogotá", emoji: "🍲", fav: true, img: "", desc: "Tres papas, pollo desmechado, mazorca, alcaparras y crema de leche. Con arroz y aguacate." },
+      { id: "sancocho", nombre: "Sancocho de gallina", precio: 30000, cat: "sopas", region: "Valle del Cauca", emoji: "🥣", img: "", desc: "Caldo lento con yuca, plátano y mazorca, servido con arroz blanco." },
+      { id: "mondongo", nombre: "Mondongo antioqueño", precio: 29000, cat: "sopas", region: "Antioquia", emoji: "🍜", img: "", desc: "Callo de res con papa, arveja, zanahoria y hierbas frescas." },
+      { id: "cazuela", nombre: "Cazuela de mariscos", precio: 42000, cat: "sopas", region: "Caribe", emoji: "🦐", img: "", desc: "Camarones, calamar y pescado en salsa cremosa de coco. Con arroz de coco." },
+      { id: "changua", nombre: "Changua boyacense", precio: 14000, cat: "sopas", region: "Boyacá", emoji: "🥛", img: "", desc: "Leche, huevo pochado, cebolla larga y cilantro, con pan tostado." },
+ 
+      // PLATOS FUERTES
+      { id: "bandeja", nombre: "Bandeja paisa", precio: 38000, cat: "fuertes", region: "Antioquia", emoji: "🍛", fav: true, img: "", desc: "Fríjoles, arroz, chicharrón, carne molida, chorizo, huevo, plátano maduro, aguacate y arepa." },
+      { id: "churrasco", nombre: "Churrasco a las brasas", precio: 44000, cat: "fuertes", region: "Llanos", emoji: "🥩", fav: true, img: "", desc: "300 g de lomo fino con papa criolla y chimichurri de cilantro." },
+      { id: "lechona", nombre: "Lechona tolimense", precio: 34000, cat: "fuertes", region: "Tolima", emoji: "🐖", img: "", desc: "Cerdo relleno de arroz y arveja, con arepa y encurtido." },
+      { id: "sobrebarriga", nombre: "Sobrebarriga a la criolla", precio: 35000, cat: "fuertes", region: "Bogotá", emoji: "🍖", img: "", desc: "Sobrebarriga en salsa criolla con papa, arroz y ensalada." },
+      { id: "pescado", nombre: "Mojarra frita con arroz de coco", precio: 40000, cat: "fuertes", region: "Caribe", emoji: "🐟", fav: true, img: "", desc: "Mojarra entera crocante, arroz de coco, patacón y ensalada." },
+      { id: "encocado", nombre: "Encocado de pollo", precio: 33000, cat: "fuertes", region: "Pacífico", emoji: "🥥", img: "", desc: "Pollo en salsa de coco, cilantro cimarrón y tomate. Con arroz y tajadas." },
+      { id: "chuzo", nombre: "Chuzo desgranado", precio: 28000, cat: "fuertes", region: "Bogotá", emoji: "🍢", img: "", desc: "Pollo, res y cerdo con papa, queso y tocineta gratinada." },
+      { id: "picada", nombre: "Picada colombiana (para 2)", precio: 58000, cat: "fuertes", region: "Todo el país", emoji: "🍽️", img: "", desc: "Chicharrón, chorizo, morcilla, carne, papa criolla, yuca frita y arepitas." },
+ 
+      // ANTOJITOS
+      { id: "empanadas", nombre: "Empanadas de pipián (3)", precio: 12000, cat: "antojitos", region: "Cauca", emoji: "🥟", img: "", desc: "Crujientes, rellenas de papa y carne, con ají de maní." },
+      { id: "arepachoclo", nombre: "Arepa de choclo con queso", precio: 16000, cat: "antojitos", region: "Andes", emoji: "🫓", fav: true, img: "", desc: "Arepa de maíz tierno a la plancha, con mantequilla y queso campesino." },
+      { id: "patacones", nombre: "Patacones con hogao", precio: 14000, cat: "antojitos", region: "Pacífico", emoji: "🍌", img: "", desc: "Plátano verde aplastado y frito, con hogao y queso costeño." },
+      { id: "carimanolas", nombre: "Carimañolas (3)", precio: 13000, cat: "antojitos", region: "Caribe", emoji: "🥔", img: "", desc: "Masa de yuca rellena de carne, fritas y doradas." },
+      { id: "tamal", nombre: "Tamal tolimense", precio: 18000, cat: "antojitos", region: "Tolima", emoji: "🌽", img: "", desc: "Masa de maíz con cerdo, pollo, arveja y huevo, envuelto en hoja de plátano." },
+      { id: "bunuelos", nombre: "Buñuelos (4)", precio: 9000, cat: "antojitos", region: "Andes", emoji: "🍩", img: "", desc: "Fritos de queso y maíz, esponjosos por dentro." },
+ 
+      // POSTRES
+      { id: "natas", nombre: "Postre de natas", precio: 12000, cat: "postres", region: "Bogotá", emoji: "🍮", img: "", desc: "Receta tradicional con canela." },
+      { id: "brevas", nombre: "Brevas con arequipe", precio: 14000, cat: "postres", region: "Andes", emoji: "🍯", img: "", desc: "Brevas en almíbar con arequipe y queso fresco." },
+      { id: "cocadas", nombre: "Cocadas (3)", precio: 9000, cat: "postres", region: "Caribe", emoji: "🥥", img: "", desc: "Coco rallado caramelizado, crocantes por fuera y suaves por dentro." },
+      { id: "obleas", nombre: "Oblea con arequipe", precio: 8000, cat: "postres", region: "Santander", emoji: "🧇", img: "", desc: "Oblea con arequipe, queso rallado y mora." },
+ 
+      // BEBIDAS
+      { id: "limonada", nombre: "Limonada de coco", precio: 10000, cat: "bebidas", region: "Caribe", emoji: "🍋", fav: true, img: "", desc: "Cremosa, con hielo y coco fresco." },
+      { id: "lulo", nombre: "Jugo de lulo", precio: 8000, cat: "bebidas", region: "Andes", emoji: "🍹", img: "", desc: "Natural, en agua o en leche." },
+      { id: "chocolate", nombre: "Chocolate santafereño", precio: 9000, cat: "bebidas", region: "Bogotá", emoji: "🍫", img: "", desc: "Chocolate caliente con queso y pan." },
+      { id: "cafe", nombre: "Café de Huila", precio: 6000, cat: "bebidas", region: "Huila", emoji: "☕", img: "", desc: "Café filtrado, de origen único." },
+      { id: "aguapanela", nombre: "Aguapanela con limón", precio: 6000, cat: "bebidas", region: "Andes", emoji: "🥤", img: "", desc: "Fría o caliente, la bebida de todos los días." },
+      { id: "champus", nombre: "Champús", precio: 9000, cat: "bebidas", region: "Valle del Cauca", emoji: "🍹", img: "", desc: "Maíz, lulo, piña, canela y clavos. Fresco y dulce." },
+      { id: "cerveza", nombre: "Cerveza artesanal", precio: 14000, cat: "bebidas", region: "Bogotá", emoji: "🍺", img: "", desc: "Rubia, roja o negra, de productores locales." }
+    ];
+ 
+    // ---------- 3. FUNCIONES ÚTILES ----------
+    const $ = (id) => document.getElementById(id);
+    const pesos = (n) => "$" + n.toLocaleString("es-CO");
+    const plato = (id) => PLATOS.find(p => p.id === id);
+ 
+    // Estado de la página
+    let carrito = {};      // { idDelPlato: cantidad }
+    let categoria = "todo";
+    let region = "todas";
+    let busqueda = "";
+ 
+    // Guardar y recuperar el carrito (si el navegador no lo permite, la página sigue funcionando)
+    function guardar() { try { localStorage.setItem("tizon_carrito", JSON.stringify(carrito)); } catch (e) {} }
+    function recuperar() {
+      try {
+        const g = JSON.parse(localStorage.getItem("tizon_carrito") || "{}");
+        Object.keys(g).forEach(id => { if (plato(id) && g[id] > 0) carrito[id] = g[id]; });
+      } catch (e) {}
+    }
+ 
+    const cantidadTotal = () => Object.values(carrito).reduce((a, b) => a + b, 0);
+    const subtotal = () => Object.entries(carrito).reduce((s, [id, q]) => s + plato(id).precio * q, 0);
+ 
+    let temporizadorAviso;
+    function aviso(texto) {
+      const caja = $("aviso");
+      caja.textContent = texto;
+      caja.classList.add("visible");
+      clearTimeout(temporizadorAviso);
+      temporizadorAviso = setTimeout(() => caja.classList.remove("visible"), 1800);
+    }
+ 
+    // ---------- 4. BOTONES DE CANTIDAD (Agregar / − / +) ----------
+    function controlHTML(id) {
+      const q = carrito[id] || 0;
+      if (q === 0) return `<button class="agregar" data-accion="mas" data-id="${id}">Agregar</button>`;
+      return `<div class="cantidad">
+        <button data-accion="menos" data-id="${id}" aria-label="Quitar uno">−</button>
+        <span>${q}</span>
+        <button data-accion="mas" data-id="${id}" aria-label="Agregar uno">+</button>
+      </div>`;
+    }
+ 
+    function cambiar(id, delta) {
+      const nueva = (carrito[id] || 0) + delta;
+      if (nueva <= 0) delete carrito[id]; else carrito[id] = nueva;
+      if (delta > 0) aviso(`${plato(id).emoji} ${plato(id).nombre} agregado`);
+      guardar();
+      actualizarTodo();
+      const ins = $("insignia");
+      ins.classList.remove("salto"); void ins.offsetWidth; ins.classList.add("salto");
+    }
+ 
+    // Un solo "oyente" para todos los botones + y −
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-accion]");
+      if (!b) return;
+      cambiar(b.dataset.id, b.dataset.accion === "mas" ? 1 : -1);
+    });
+ 
+    // ---------- 5. PINTAR LA CARTA ----------
+    function tarjetaHTML(p) {
+      const imagen = p.img ? `<img src="${p.img}" alt="${p.nombre}" loading="lazy">` : "";
+      return `
+      <article class="tarjeta">
+        <div class="foto cat-${p.cat}">
+          <span class="emoji" aria-hidden="true">${p.emoji}</span>${imagen}
+          ${p.fav ? '<span class="etiqueta">Favorito</span>' : ""}
+          <span class="region">${p.region}</span>
+        </div>
+        <div class="cuerpo-tarjeta">
+          <h3>${p.nombre}</h3>
+          <p>${p.desc}</p>
+          <div class="pie-tarjeta"><strong class="precio">${pesos(p.precio)}</strong>${controlHTML(p.id)}</div>
+        </div>
+      </article>`;
+    }
+ 
+    function pintarCarta() {
+      const texto = busqueda.trim().toLowerCase();
+      const lista = PLATOS.filter(p =>
+        (categoria === "todo" || p.cat === categoria) &&
+        (region === "todas" || p.region === region) &&
+        (texto === "" || (p.nombre + " " + p.desc + " " + p.region).toLowerCase().includes(texto))
+      );
+      $("grilla").innerHTML = lista.length
+        ? lista.map(tarjetaHTML).join("")
+        : `<div class="vacio"><div style="font-size:3rem">🔎</div><p>No encontramos platos con ese filtro. Prueba con otra palabra o región.</p></div>`;
+      $("contador").textContent = `${lista.length} ${lista.length === 1 ? "plato" : "platos"}`;
+    }
+ 
+    // Chips de categoría
+    $("chips").innerHTML = Object.entries(CATEGORIAS)
+      .map(([k, v]) => `<button class="chip" data-cat="${k}" aria-pressed="${k === "todo"}">${v}</button>`).join("");
+    $("chips").addEventListener("click", (e) => {
+      const c = e.target.closest(".chip");
+      if (!c) return;
+      categoria = c.dataset.cat;
+      document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c));
+      pintarCarta();
+    });
+ 
+    // Filtro de región (se arma solo con las regiones que existan en la carta)
+    const regiones = [...new Set(PLATOS.map(p => p.region))].sort((a, b) => a.localeCompare(b, "es"));
+    $("filtroRegion").innerHTML = `<option value="todas">Todas las regiones</option>` +
+      regiones.map(r => `<option>${r}</option>`).join("");
+    $("filtroRegion").addEventListener("change", (e) => { region = e.target.value; pintarCarta(); });
+    $("buscador").addEventListener("input", (e) => { busqueda = e.target.value; pintarCarta(); });
+ 
+    // ---------- 6. PLATO DESTACADO DE LA PORTADA (cambia solo) ----------
+    const favoritos = PLATOS.filter(p => p.fav);
+    let indiceDestacado = 0;
+    let pausaDestacado = false;
+ 
+    function pintarDestacado(animar) {
+      const p = favoritos[indiceDestacado];
+      const caja = $("destacadoContenido");
+      const poner = () => {
+        caja.innerHTML = `
+          <div class="circulo" aria-hidden="true">${p.emoji}</div>
+          <h2>${p.nombre}</h2>
+          <p class="region-txt">${p.region}</p>
+          <p class="desc">${p.desc}</p>
+          <div class="fila-precio"><span class="precio">${pesos(p.precio)}</span>${controlHTML(p.id)}</div>`;
+        caja.classList.remove("saliendo");
+        document.querySelectorAll("#puntosDestacado button").forEach((b, i) =>
+          b.setAttribute("aria-current", i === indiceDestacado));
+      };
+      if (animar) { caja.classList.add("saliendo"); setTimeout(poner, 300); } else poner();
+    }
+    $("puntosDestacado").innerHTML = favoritos
+      .map((p, i) => `<button data-i="${i}" aria-label="Ver ${p.nombre}"></button>`).join("");
+    $("puntosDestacado").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      indiceDestacado = Number(b.dataset.i);
+      pintarDestacado(true);
+    });
+    document.querySelector(".destacado").addEventListener("mouseenter", () => pausaDestacado = true);
+    document.querySelector(".destacado").addEventListener("mouseleave", () => pausaDestacado = false);
+    setInterval(() => {
+      if (pausaDestacado || document.hidden) return;
+      indiceDestacado = (indiceDestacado + 1) % favoritos.length;
+      pintarDestacado(true);
+    }, 4500);
+ 
+    // ---------- 7. PANEL DEL PEDIDO ----------
+    const panel = $("panel");
+    const fondo = $("fondoOscuro");
+ 
+    function abrirPanel() {
+      panel.removeAttribute("inert");
+      panel.classList.add("abierto");
+      fondo.classList.add("visible");
+      document.body.style.overflow = "hidden";
+      $("cerrarCarrito").focus();
+    }
+    function cerrarPanel() {
+      panel.classList.remove("abierto");
+      fondo.classList.remove("visible");
+      panel.setAttribute("inert", "");
+      document.body.style.overflow = "";
+    }
+    $("abrirCarrito").addEventListener("click", abrirPanel);
+    $("barraPedido").addEventListener("click", abrirPanel);
+    $("cerrarCarrito").addEventListener("click", cerrarPanel);
+    fondo.addEventListener("click", cerrarPanel);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarPanel(); });
+ 
+    // Zonas de entrega en el formulario
+    $("pZona").innerHTML = `<option value="">Elige tu zona</option>` +
+      Object.entries(ZONAS).map(([z, c]) => `<option value="${z}">${z} · ${pesos(c)}</option>`).join("");
+ 
+    const esDomicilio = () => document.querySelector('input[name="tipo"]:checked').value === "domicilio";
+ 
+    function costoDomicilio() {
+      if (!esDomicilio()) return 0;
+      if (subtotal() >= DOMICILIO_GRATIS_DESDE) return 0;
+      return ZONAS[$("pZona").value] || 0;
+    }
+ 
+    function pintarPanel() {
+      // Lista de platos
+      const ids = Object.keys(carrito);
+      $("itemsCarrito").innerHTML = ids.length
+        ? ids.map(id => {
+            const p = plato(id), q = carrito[id];
+            return `<div class="item">
+              <div class="mini cat-${p.cat}" aria-hidden="true">${p.emoji}</div>
+              <div><h4>${p.nombre}</h4><small>${pesos(p.precio)} c/u</small></div>
+              <div><div class="total-linea">${pesos(p.precio * q)}</div>${controlHTML(id)}</div>
+            </div>`;
+          }).join("")
+        : `<div class="carrito-vacio"><div class="grande">🛒</div><p>Tu pedido está vacío.<br>Agrega algo rico de la carta.</p></div>`;
+ 
+      // Campos según el tipo de entrega
+      const dom = esDomicilio();
+      $("bloqueDomicilio").hidden = !dom;
+      $("pZona").required = dom;
+      $("pDireccion").required = dom;
+ 
+      // Totales
+      const sub = subtotal();
+      const costo = costoDomicilio();
+      $("tSubtotal").textContent = pesos(sub);
+      $("tDomicilio").textContent = !dom ? "—" : (sub >= DOMICILIO_GRATIS_DESDE ? "Gratis" : ($("pZona").value ? pesos(costo) : "Elige zona"));
+      $("tEtiquetaDom").textContent = dom ? "Domicilio" : "Recoges en el local";
+      $("tTotal").textContent = pesos(sub + costo);
+ 
+      // Avisos y botón
+      const alerta = $("alertaMinimo");
+      let bloqueado = ids.length === 0;
+      if (dom && ids.length && sub < PEDIDO_MINIMO) {
+        alerta.hidden = false;
+        alerta.textContent = `Te faltan ${pesos(PEDIDO_MINIMO - sub)} para el pedido mínimo de domicilio (${pesos(PEDIDO_MINIMO)}).`;
+        bloqueado = true;
+      } else if (dom && ids.length && sub < DOMICILIO_GRATIS_DESDE) {
+        alerta.hidden = false;
+        alerta.textContent = `Agrega ${pesos(DOMICILIO_GRATIS_DESDE - sub)} más y el domicilio es gratis.`;
+      } else {
+        alerta.hidden = true;
+      }
+      $("enviarPedido").disabled = bloqueado;
+    }
+ 
+    document.querySelectorAll('input[name="tipo"]').forEach(r => r.addEventListener("change", pintarPanel));
+    $("pZona").addEventListener("change", pintarPanel);
+ 
+    // Enviar el pedido por WhatsApp
+    $("formPedido").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!$("formPedido").reportValidity()) return;
+      if (Object.keys(carrito).length === 0) return;
+ 
+      const dom = esDomicilio();
+      const sub = subtotal(), costo = costoDomicilio();
+      let m = "*Nuevo pedido · Tizón*\n\n";
+      Object.entries(carrito).forEach(([id, q]) => {
+        m += `${q} x ${plato(id).nombre} — ${pesos(plato(id).precio * q)}\n`;
+      });
+      m += `\nSubtotal: ${pesos(sub)}\n`;
+      m += dom ? `Domicilio: ${costo === 0 ? "Gratis" : pesos(costo)}\n` : "Entrega: recoge en el local\n";
+      m += `*Total: ${pesos(sub + costo)}*\n\n`;
+      m += `Nombre: ${$("pNombre").value}\n`;
+      m += `Celular: ${$("pTelefono").value}\n`;
+      if (dom) m += `Dirección: ${$("pDireccion").value} (${$("pZona").value})\n`;
+      m += `Pago: ${$("pPago").value}\n`;
+      if ($("pNotas").value.trim()) m += `Notas: ${$("pNotas").value.trim()}\n`;
+ 
+      window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(m)}`, "_blank");
+      carrito = {};
+      guardar();
+      actualizarTodo();
+      cerrarPanel();
+      aviso("Pedido enviado. Te confirmamos por WhatsApp");
+    });
+ 
+    // ---------- 8. ACTUALIZAR TODO CUANDO CAMBIA EL PEDIDO ----------
+    function actualizarTodo() {
+      const n = cantidadTotal();
+      $("insignia").textContent = n;
+      $("barraCantidad").textContent = `🛒 ${n} ${n === 1 ? "plato" : "platos"}`;
+      $("barraTotal").textContent = "Ver pedido · " + pesos(subtotal());
+      $("barraPedido").classList.toggle("visible", n > 0 && !panel.classList.contains("abierto"));
+      pintarCarta();
+      pintarPanel();
+      pintarDestacado(false);
+    }
+    // La barra flotante se oculta mientras el panel está abierto
+    new MutationObserver(() => {
+      $("barraPedido").classList.toggle("visible", cantidadTotal() > 0 && !panel.classList.contains("abierto"));
+    }).observe(panel, { attributes: true, attributeFilter: ["class"] });
+ 
+    // ---------- 9. MENÚ DEL CELULAR ----------
+    const enlaces = $("enlaces"), botonMenu = $("botonMenu");
+    botonMenu.addEventListener("click", () => {
+      const abierto = enlaces.classList.toggle("abierto");
+      botonMenu.setAttribute("aria-expanded", abierto);
+    });
+    enlaces.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      enlaces.classList.remove("abierto");
+      botonMenu.setAttribute("aria-expanded", "false");
+    }));
+ 
+    // ---------- 10. "ABIERTO AHORA" / "CERRADO" ----------
+    function actualizarEstado() {
+      const ahora = new Date();
+      const hoy = HORARIO[ahora.getDay()];
+      const hora = ahora.getHours() + ahora.getMinutes() / 60;
+      const abierto = hoy && hora >= hoy[0] && hora < hoy[1];
+      $("estado").className = "estado " + (abierto ? "abierto" : "cerrado");
+      $("estadoTexto").textContent = abierto ? "Abierto ahora · Recibimos domicilios" : "Cerrado por ahora · Mira los horarios abajo";
+    }
+    actualizarEstado();
+    setInterval(actualizarEstado, 60000);
+ 
+    // ---------- 11. RESERVA POR WHATSAPP ----------
+    $("rFecha").min = new Date().toISOString().split("T")[0];
+    $("formReserva").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const m = `Hola, quiero reservar una mesa en Tizón.\nNombre: ${$("rNombre").value}\nFecha: ${$("rFecha").value}\nHora: ${$("rHora").value}\nPersonas: ${$("rPersonas").value}`;
+      window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(m)}`, "_blank");
+    });
+ 
+    // ---------- 12. ARRANQUE ----------
+    recuperar();
+    actualizarTodo();
+  </script>
+</body>
+</html>
